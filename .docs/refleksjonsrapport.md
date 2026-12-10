@@ -45,7 +45,7 @@ Gruppa brukte BMAD-metodikken (Breakthrough Method for Agile AI-Driven Developme
 
 **Verktøy for samarbeid:** Git/GitHub med én branch og pull request per story (hver PR testet av en annen enn den som bygde, fra PR #42 til #55 — automatiske tester, manuell testing i nettleseren, API-sjekker og fra #51 Playwright mot en fersk database). `.logs/<bruker>/` brukes som sesjonslogg per gruppemedlem, og `.docs/ki-logg.md` som fortløpende KI-bruksmarksjon over hele prosjektet.
 
-[GRUPPA SKRIVER: hvilket kommunikasjonsverktøy brukte dere utenom Git/GitHub (Discord/Teams/møter), og hvordan fungerte det i praksis — f.eks. responstid, hvem tok beslutninger i møter vs. async?]
+*(Forslag fra Osman)* Vi brukte Discord til å snakke sammen. Det fungerte greit, men noen ganger tok det tid før folk svarte.
 
 ### 2.3 Teknologi og verktøy
 
@@ -125,7 +125,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Brukstak endret reviewprosessen midt i prosjektet: antall uavhengige KI-kontrollører gikk fra 3 til 1 fra rundt story 5.1, og 6.4 del 2 (Playwright) ble kontrollert av orkestratoren alene.
 - Designiterasjon ga friksjon: Kariannes "endelige" design (runde 3) og Osmans valgte konsept (A1) ble bygget uavhengig av hverandre og måtte forenes ved gruppeavstemning (12.11) etter synlig uenighet om fargebalanse og skrifttype (runde-3-skissen ble ved en feil rendret i reserveskriften Georgia fordi den tiltenkte skriften, Fraunces, aldri lastet — så forventningen og det flettede resultatet var synlig forskjellige til det ble fanget opp).
 
-[GRUPPA SKRIVER: hvordan opplevde dere fordelingen der Osman gjorde mesteparten av byggingen — var det en bevisst rollefordeling, og hva ville dere evt. gjort annerledes?]
+*(Forslag fra Osman)* At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. I ettertid burde arbeidet vært mer fordelt.
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -135,7 +135,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - **KI regnet feil på sin egen kaloriemål-matematikk én gang:** det første EXPERIENCE.md-utkastet regnet Saras eksempel til 1491 kcal i stedet for riktige 1640 kcal (samme Mifflin-St Jeor-formel som allerede var verifisert andre steder) — fanget av en kontrast-/konsistenssjekk i samme sesjon.
 - **KI flagget motsigelser mellom dokumenter i stedet for å løse dem stille** — gjentatte ganger: UX "skjul raden" mot PRD "vis Første gang" (story 5.3, PRD-en vant); dekningstabell som sa 14 mot faktiske data som viste 16 (story 4.3); 300 ms mot 200 ms debounce i sin egen spec (story 4.4). Dette er trukket fram i retroen som noe KI gjorde *riktig* — flagge, ikke avgjøre stille.
 
-[GRUPPA SKRIVER: hvordan håndterte dere det følelsesmessig/praktisk da dere fant disse feilene — ble dere mer eller mindre tillitsfulle til KI underveis i prosjektet?]
+*(Forslag fra Osman)* Vi ble mer tillitsfulle til KI underveis, selv om vi fant feil. Grunnen er at KI selv sa fra når noe var uklart eller dokumentene var uenige, i stedet for å bestemme selv.
 
 ---
 
@@ -156,7 +156,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Avhengighetsversjoner ble slått opp mot npm/PyPI/Docker Hub direkte (13.11) i stedet for å stole på modellens treningshukommelse, etter at websøk ga motstridende svar.
 - Tilgjengelighetsfeil ble fanget systematisk: kontrastforhold ble målt tallmessig for hvert fargepar gjennom 3 designrevisjoner, og fokus-etter-lukk/Esc-håndtering ble en gjenbrukt testhjelper etter gjentatt funn i flere stories.
 
-[GRUPPA SKRIVER: subjektiv vurdering — kjentes det ut som KI faktisk gjorde dere raskere, eller gikk tiden med til å dobbeltsjekke? Lærte dere konsepter dere ikke hadde lært uten KI?]
+*(Forslag fra Osman)* KI gjorde oss faktisk raskere. Vi brukte noe tid på å dobbeltsjekke, men vi sparte mye mer enn vi brukte.
 
 ### 4.2 Begrensninger og ulemper
 
@@ -169,19 +169,19 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Reviewgrundigheten falt under brukstakspress: antall kontrollører gikk fra 3 til 1 fra story 5.1, med færre funn per story som direkte konsekvens (ifølge metoderapporten), selv om gruppa vurderer at alvorlige feil fortsatt ble fanget.
 - Kjent, akseptert teknisk gjeld ble stående: ingen samtidighetstest på den per-bruker-advisory-låsen for utstyrsprofiler (`deferred-work.md`, story 4.2); utløpte passord-reset-rader blir aldri renset (story 1.7).
 
-[GRUPPA SKRIVER: ble noen av dere for avhengige av KI til å forstå egen kode? Var det tilfeller der KI tok beslutninger dere i ettertid skulle ønske et menneske hadde tatt tidligere?]
+*(Forslag fra Osman)* Ja. Vi ble ganske avhengige av KI, og ikke alle i gruppa forstår all koden i appen, fordi det var KI som skrev den og vi mest godkjente og kontrollerte.
 
 **Kreativitet og problemløsning:**
 
-[GRUPPA SKRIVER: påvirket KI egen kreativitet — f.eks. i UX-designrunden der Osmans valgte konsept (A1) gikk mot KIs egen anbefaling (A3)? Følte noen at KI "låste" tenkningen mot sine egne forslag?]
+*(Forslag fra Osman)* Vi klarte å tenke fritt. Et eksempel er at vi valgte designkonsept A1, selv om KI anbefalte A3.
 
 ### 4.3 Sammenligning: Med og uten KI
 
-[GRUPPA SKRIVER: hva ville vært annerledes uten KI — f.eks. ville 32 stories med full testdekning vært realistisk på samme tid med en gruppe på fire uten KI? Hvilke deler (f.eks. øvelseslisten, kontrastberegninger, OpenAPI-typegenerering) ville vært vanskeligere/lettere uten KI? Se gjerne `.docs/rapport-metodevalg.md`s sammenligning med faglærerens autonome demo-kjøring for en relatert vinkel.]
+*(Forslag fra Osman)* Uten KI hadde prosjektet tatt mye lengre tid, men vi tror vi hadde lært mer, fordi vi hadde måttet skrive og forstå koden selv.
 
 ### 4.4 Samlet vurdering
 
-[GRUPPA SKRIVER: var KI en netto positiv eller negativ faktor totalt sett? Hva var den viktigste lærdommen om å bruke KI i utviklingsprosessen?]
+*(Forslag fra Osman)* KI var totalt sett positivt for prosjektet. Den viktigste lærdommen er at man må dobbeltsjekke alt KI lager.
 
 ---
 
@@ -189,27 +189,27 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 
 ### 5.1 Ansvar og eierskap
 
-[GRUPPA SKRIVER: hvem i gruppa er ansvarlig for koden når KI har bidratt — er det byggeren, godkjenneren av spec-en, eller hele gruppa? Prosjektets egen regel var at "alt KI lager er et utkast; ingenting går inn i repoet før minst én i gruppen har kontrollert det" (`ki-logg.md`) — diskuter om dette er nok til å ta eierskap, og hvordan opphavsrett/IP bør tenkes på for KI-generert kode i et studentprosjekt.]
+*(Forslag fra Osman)* Hele gruppa har ansvaret for koden, selv om KI skrev den. Det er vi som har godkjent og levert den.
 
 ### 5.2 Transparens
 
 Gruppa valgte å være fullstendig transparent om KI-bruk: `.docs/ki-logg.md` dokumenterer fortløpende hva som ble spurt om, hva KI produserte, og hva som ble kontrollert/bestemt av mennesker, og `.logs/<bruker>/` logger hver arbeidssesjon per person.
 
-[GRUPPA SKRIVER: hvorfor valgte dere dette detaljnivået av åpenhet, og hva tror dere konsekvensene hadde vært av å ikke dokumentere KI-bruken så grundig?]
+*(Forslag fra Osman)* Vi dokumenterte KI-bruken grundig først og fremst for oss selv, så vi kunne huske hva som var gjort og hvorfor.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-[GRUPPA SKRIVER: hvilke ferdigheter risikerer gruppa å ikke utvikle når KI skriver store deler av spec/kode/tester? Hvordan balanserte dere effektivitet (brukstak, tidspress) mot egen læring, spesielt når reviewgrundigheten måtte reduseres fra 3 til 1 kontrollør mot slutten?]
+*(Forslag fra Osman)* Vi fikk ikke øvd nok på å feilsøke, skrive tester og forstå hvordan appen er bygget opp, fordi KI gjorde mye av det.
 
 ### 5.4 Arbeidsmarkedet
 
-[GRUPPA SKRIVER: hvordan tror dere utbredt KI-bruk (slik som her, med spec→build→review-flyt) påvirker fremtidige utviklerroller? Blir review/godkjenning viktigere enn å skrive kode selv?]
+*(Forslag fra Osman)* Vi tror utviklere kommer til å skrive mindre kode selv, og heller styre og kontrollere KI.
 
 ### 5.5 Datasikkerhet og personvern
 
 Appen håndterer helse-/kroppsdata (vekt, høyde, kaloribehov) og krever et eksplisitt samtykke før slike data lagres (epic 1.5). Ingen ekte personopplysninger ble delt med eksterne KI-tjenester i prosjektet — testdataene som ble brukt i prompter var fiktive profiler (f.eks. "Sara"), og bildene gitt til ChatGPT for strekkodetesten (13.11) var av vanlige handelsprodukter, ikke personopplysninger.
 
-[GRUPPA SKRIVER: er det likevel risikoer ved å dele kode (som kan inneholde kommentarer, variabelnavn eller interne forretningsregler) med eksterne KI-tjenester? Hvordan bør man tenke på dette i et prosjekt som faktisk skulle lagre ekte brukeres helsedata?]
+*(Forslag fra Osman)* Det er greit å dele koden med en KI-tjeneste, men ikke ekte brukerdata, særlig ikke helsedata.
 
 ---
 
@@ -219,17 +219,17 @@ Appen håndterer helse-/kroppsdata (vekt, høyde, kaloribehov) og krever et eksp
 
 Hver story gikk gjennom en obligatorisk reviewrunde der uavhengige KI-kontrollører vurderte endringene mot spec-ens Review Triage Log. Dette fanget reelle feil (se 3.3, 4.1), men reviewgrundigheten var direkte avhengig av brukstilgjengelighet — fra 3 kontrollører tidlig i prosjektet til 1 fra story 5.1.
 
-[GRUPPA SKRIVER: er KI-generert kode like forståelig som kode gruppa ville skrevet selv? Møtte dere tilfeller der det var vanskeligere å debugge KI-generert kode enn egen kode, nettopp fordi ingen i gruppa hadde skrevet den opprinnelig?]
+*(Forslag fra Osman)* Det var vanskeligere å finne og rette feil, fordi vi ikke kjente koden like godt som om vi hadde skrevet den selv.
 
 ### 6.2 Standarder og beste praksis
 
 KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosjektet: en tom `APP_URL` kunne stille sikkerhetssjekken for CSRF/Origin (story 1.3) før review fanget det, og TLS-sertifikatsjekk var deaktivert i et tidlig utkast av glemt-passord-flyten (story 1.7, 23.11) før review rettet det.
 
-[GRUPPA SKRIVER: var disse unntakene, eller et mønster? Hvor viktig var den obligatoriske reviewrunden for å fange slike avvik fra beste praksis?]
+*(Forslag fra Osman)* KI-reviewen var viktig for å fange feil, men gruppa fanget også mye selv ved å teste.
 
 ### 6.3 Fremtidig utvikling
 
-[GRUPPA SKRIVER: hvordan tror dere KI vil påvirke programvareutvikling framover, basert på egen erfaring med spec→build→review-flyten og sammenligningen med faglærerens autonome kjøring (se `.docs/rapport-metodevalg.md`)? Hvilke ferdigheter blir viktigere for utviklere når KI skriver mer av koden selv?]
+*(Forslag fra Osman)* Den viktigste ferdigheten blir å være presis i kravene og instruksjonene man gir KI.
 
 ---
 
@@ -237,15 +237,18 @@ KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosj
 
 ### 7.1 Viktigste lærdommer
 
-[GRUPPA SKRIVER: liste de 3-5 viktigste lærdommene. Noen kandidater fra prosjektets egne funn, til inspirasjon: at KI kan påstå å ha levert noe uten at det faktisk ble committet; at KI selv flagger motsigelser mellom dokumenter bedre enn den løser dem; at reviewgrundighet faller merkbart når brukstak tvinger ned antall kontrollører.]
+*(Forslag fra Osman)* 
+- Dobbeltsjekk alt KI lager.
+- Vær presis i det du ber KI om.
+- KI kan påstå at den har gjort noe den ikke har gjort.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-[GRUPPA SKRIVER: tekniske valg, bruk av KI, samarbeid/organisering. Se gjerne lærdommene i `.docs/implementation-artifacts/prosjekt-retro-2026-11-18.md` som utgangspunkt.]
+*(Forslag fra Osman)* Vi ville fordelt oppgavene jevnere, så alle i gruppa fikk bygge med KI.
 
 ### 7.3 Anbefalinger
 
-[GRUPPA SKRIVER: råd til andre studenter — f.eks. om verdien av en spec-godkjenning før bygging, om å verifisere ting KI "påstår" den har gjort (filer, videoer, API-data) i stedet for å ta det for gitt, og om å planlegge for at brukstak kan tvinge ned reviewkvaliteten mot slutten av et prosjekt.]
+*(Forslag fra Osman)* Godkjenn én ting om gangen i stedet for å la KI kjøre alt selv, og dobbeltsjekk alt.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
