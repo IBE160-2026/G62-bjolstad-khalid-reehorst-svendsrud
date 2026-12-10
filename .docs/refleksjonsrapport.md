@@ -250,7 +250,11 @@ KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosj
 ### 7.4 Personlig refleksjon (individuelt)
 
 **Karianne A. Bjolstad:**
-[PERSONLIG REFLEKSJON — skrives av Karianne selv]
+Jeg opplevde generelt å få lite respons fra andre gruppemedlemmer på brainstorming i starten, og synes dette prosjektet hadde stort potensiale til å få til mange ulike problemløsninger. Jeg ønsket personlig å ha en egen idé, i stedet for en idé læreren hadde foreslått, fordi det blir mer som sitt eget prosjekt når man har kommet opp med sin egen idé.
+
+Jeg ville i starten lage en applikasjon som handlet om å få kattepass i området man bor i, siden flere sliter med å få kattepass i perioder — denne idéen ble nedstemt i gruppen. Deretter forsøkte jeg å komme inn med idéer om logistikk i helsevesenet. Jeg jobber som sykepleier og opplever ofte at jeg selv eller kollegaer ikke får en turnus de er fornøyd med, fordi mange faktorer spiller inn, blant annet at ikke alle har en hel stilling på grunn av deltidsstillinger. Denne idéen kom heller ikke gjennom.
+
+Etter hvert kom Osman på at han var glad i trening og kunne tenke seg å gå i denne retningen. Jeg bruker selv en del ernæringsapper for å måle kalorier, og da ble vi sammen enige om at det skulle være en applikasjon som kombinerer både trening og ernæring for å få best mulig resultat.
 
 **Muhammad O. Khalid (Osman Khalid):**
 [PERSONLIG REFLEKSJON — skrives av Osman selv]
