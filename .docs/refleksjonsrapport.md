@@ -259,6 +259,16 @@ Jeg ville i starten lage en applikasjon som handlet om å få kattepass i områd
 
 Etter hvert kom Osman på at han var glad i trening og kunne tenke seg å gå i denne retningen. Jeg bruker selv en del ernæringsapper for å måle kalorier, og da ble vi sammen enige om at det skulle være en applikasjon som kombinerer både trening og ernæring for å få best mulig resultat.
 
+I selve prosjektet la jeg mest arbeid i design og UX. Det var utfordrende å få KI til å lage designet slik jeg ville ha det, selv om jeg beskrev det så godt jeg kunne. Det ble mye retting, og jeg brukte mange timer på det. I tillegg ble designet mitt blandet med Osmans. Jeg synes det ble feil, fordi de var to helt ulike designstiler, og det ga mye korrigering i etterkant.
+
+Jeg testet mange av PR-ene før de ble flettet. Jeg laget min egen bruker og klikket meg gjennom appen for å se om noe manglet eller burde rettes. Strekkoden ble ikke slik jeg hadde sett for meg. De færreste orker å skrive inn en lang kode for hånd, når det er enklest å skanne den.
+
+Vi hadde nesten ikke noe valg om å bruke KI, siden prosjektet gikk ut på det. Jeg stoler på at KI kan lage en app som denne, som henter inn ulike data og bygger det vi skulle ha. Gruppa hadde også en regel om at et annet medlem skulle se over og flette hver PR, og det ga en form for sikkerhet.
+
+Uten KI tror jeg prosjektet hadde tatt mye lengre tid, og med det kunnskapsnivået jeg har, hadde resultatet ikke blitt det samme. Hvis jeg skulle gjort det igjen, ville jeg latt én person ta seg av designet og heller lagt til endringer, i stedet for å blande to design.
+
+Mitt råd til andre er å være mest mulig kreativ, og å lage et prosjekt som kan gi løsninger bedrifter kan bruke i framtiden. Det er veldig lærerikt å tenke på den måten.
+
 **Muhammad O. Khalid (Osman Khalid):**
 Jeg var den i gruppa som kjørte mesteparten av byggingen med Claude Code og godkjente specene. Det var mye ansvar, men det var også kjekt å se appen vokse story for story.
 
