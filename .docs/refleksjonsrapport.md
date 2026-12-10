@@ -253,7 +253,15 @@ KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosj
 [PERSONLIG REFLEKSJON — skrives av Karianne selv]
 
 **Muhammad O. Khalid (Osman Khalid):**
-[PERSONLIG REFLEKSJON — skrives av Osman selv]
+Jeg var den i gruppa som kjørte mesteparten av byggingen med Claude Code og godkjente specene. Det var mye ansvar, men det var også kjekt å se appen vokse story for story.
+
+Underveis måtte jeg flere ganger overstyre forslagene til KI. Den foreslo for eksempel aldersgrense 18 år og et annet designkonsept enn det vi ville ha. Det lærte meg at man ikke kan stole blindt på det KI foreslår.
+
+Da bruksgrensen tvang oss ned fra tre til én KI-reviewer per story, synes jeg det gikk greit, fordi gruppa uansett testet hver PR før den ble flettet.
+
+Jeg må være ærlig og si at jeg ble ganske avhengig av KI. Jeg forstår ikke all koden i appen selv, fordi det var KI som skrev den, og jeg mest godkjente og kontrollerte. Uten KI hadde prosjektet tatt mye lengre tid, men jeg tror jeg hadde lært mer, fordi jeg hadde måttet skrive og forstå koden selv.
+
+Mitt råd til andre er å dobbeltsjekke alt KI lager, og ikke ta noe for gitt bare fordi det ser riktig ut.
 
 **Gustav Åbyholm Reehorst:**
 [PERSONLIG REFLEKSJON — skrives av Gustav selv]
