@@ -123,7 +123,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Brukstak endret reviewprosessen midt i prosjektet: antall uavhengige KI-kontrollører gikk fra 3 til 1 fra rundt story 5.1, og 6.4 del 2 (Playwright) ble kontrollert av orkestratoren alene.
 - Designiterasjon ga friksjon: Kariannes "endelige" design (runde 3) og Osmans valgte konsept (A1) ble bygget uavhengig av hverandre og måtte forenes ved gruppeavstemning (12.11) etter synlig uenighet om fargebalanse og skrifttype (runde-3-skissen ble ved en feil rendret i reserveskriften Georgia fordi den tiltenkte skriften, Fraunces, aldri lastet — så forventningen og det flettede resultatet var synlig forskjellige til det ble fanget opp).
 
-*(Forslag fra Osman og Karianne)* At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. Likevel fungerte det godt at én person hadde styringen på akkurat det. Osman bygget etter design og UX, Karianne testet alt rett etterpå, og vi ble veiledet underveis av Claude. Det var mest effektivt og ga mindre rot. De andre i gruppa kom også med forslag underveis. Samtidig fikk ikke alle bygge med KI selv, og arbeidet kunne vært fordelt jevnere.
+*(Forslag fra Osman og Karianne)* At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. Likevel fungerte det godt at én person hadde styringen på akkurat det. Osman bygget etter design og UX, Karianne testet de fleste PR-ene rett etterpå, og vi ble veiledet underveis av Claude. Det var mest effektivt og ga mindre rot. De andre i gruppa kom også med forslag underveis. Samtidig fikk ikke alle bygge med KI selv, og arbeidet kunne vært fordelt jevnere.
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -257,7 +257,7 @@ Jeg ville i starten lage en applikasjon som handlet om å få kattepass i områd
 
 Etter hvert kom Osman på at han var glad i trening og kunne tenke seg å gå i denne retningen. Jeg bruker selv en del ernæringsapper for å måle kalorier, og da ble vi sammen enige om at det skulle være en applikasjon som kombinerer både trening og ernæring for å få best mulig resultat.
 
-I selve prosjektet la jeg mest arbeid i design og UX. Det var utfordrende å få KI til å lage designet slik jeg ville ha det, selv om jeg beskrev det så godt jeg kunne. Det ble mye retting, og jeg brukte mange timer på det. I tillegg ble designet mitt blandet med Osmans. Jeg synes det ble feil, fordi de var to helt ulike designstiler, og det ga mye korrigering i etterkant.
+I selve prosjektet la jeg mest arbeid i design og UX. Det var utfordrende å få KI til å lage designet slik jeg ville ha det, selv om jeg beskrev det så godt jeg kunne. Det ble mye retting, og jeg brukte mange timer på det. I tillegg ble designet mitt blandet med Osmans. Jeg syntes det ble feil, fordi de var to helt ulike designstiler, og det ga mye korrigering i etterkant.
 
 Jeg testet mange av PR-ene før de ble flettet. Jeg laget min egen bruker og klikket meg gjennom appen for å se om noe manglet eller burde rettes. Strekkoden ble ikke slik jeg hadde sett for meg. De færreste orker å skrive inn en lang kode for hånd, når det er enklest å skanne den.
 
