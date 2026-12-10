@@ -24,7 +24,7 @@
 
 Prompt Force er en treningsapp bygget i IBE160 Programmering med KI ved Høgskolen i Molde (gruppeprosjekt, 15 studiepoeng, høst 2026). Appen lar en bruker logge mat og kalorier, følge et daglig kalorimål beregnet fra profilen (Mifflin-St Jeor), søke og logge trening fra et øvelsesbibliotek med video og utstyrsfiltre, og se dagen sin oppsummert i en "I dag"-oversikt. Appen kjører lokalt med ett Docker Compose-kommando, uten krav til betalte tjenester eller API-nøkler — dette var et bevisst arkitekturvalg for at sensor skal kunne kjøre appen uten oppsett.
 
-Alle Must-krav i PRD-en er levert, i tillegg til fem Should-stories (ukestripe, filtre på muskelgruppe/nivå, muskelfigur, deaktiver konto, glemt passord). To ting ble bevisst ikke bygget: strekkodeskanning med kamera (krever HTTPS, appen kjører kun lokalt — "skriv strekkode" dekker behovet) og Epic 7 "kalorier fra bilde" (planlagt som fase 2, krever en betalt KI-tjeneste med API-nøkkel, i strid med kravet om at appen skal virke uten nøkler). Se [README.md](../README.md#endret-fra-planen) for full begrunnelse.
+Alle Must-krav i PRD-en er levert, i tillegg til fem Should-stories (ukestripe, filtre på muskelgruppe/nivå, muskelfigur, deaktiver konto, glemt passord). To ting ble bevisst ikke bygget: strekkodeskanning med kamera (kamera i nettleseren krever HTTPS når appen åpnes fra en mobil på nettverket, og appen kjører kun lokalt — "skriv strekkode" dekker behovet) og Epic 7 "kalorier fra bilde" (planlagt som fase 2, krever en betalt KI-tjeneste med API-nøkkel, i strid med kravet om at appen skal virke uten nøkler). Se [README.md](../README.md#endret-fra-planen) for full begrunnelse.
 
 ### 2.2 Arbeidsmetodikk
 
