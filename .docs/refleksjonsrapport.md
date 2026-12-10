@@ -1,0 +1,279 @@
+# Refleksjonsrapport - Programmering med KI
+
+*Utkast skrevet med KI (Claude Code) på grunnlag av prosjektets egne filer (README, `.docs/rapport-metodevalg.md`, `.docs/ki-logg.md`, `.docs/implementation-artifacts/`, `.logs/`, git-historikken). Faktaseksjonene (1-3 og deler av 4) er fylt ut fra disse kildene. De personlige/vurderende seksjonene (markert med `[GRUPPA/NAVN SKRIVER]`) er med vilje latt stå åpne — det er gruppas egne refleksjoner, ikke noe KI skal gjette på. Tall om commits/PR-er er hentet 2026-12-10 og bør oppdateres nærmere innlevering.*
+
+---
+
+## 1. Gruppeinformasjon
+
+**Gruppenavn:** Prompt Force (G62)
+
+**Gruppemedlemmer:**
+- Karianne A. Bjolstad - karianne.a.bjolstad@himolde.no
+- Muhammad O. Khalid (Osman Khalid) - Muhammad.o.khalid@himolde.no
+- Gustav Åbyholm Reehorst - [student-e-post/ID, fylles inn]
+- Fernando A. Svendsrud - fernando.a.svendsrud@himolde.no
+
+**Dato:** [DD.MM.ÅÅÅÅ - fylles inn ved innlevering]
+
+---
+
+## 2. Utviklingsprosessen
+
+### 2.1 Oversikt over prosjektet
+
+Prompt Force er en treningsapp bygget i IBE160 Programmering med KI ved Høgskolen i Molde (gruppeprosjekt, 15 studiepoeng, høst 2026). Appen lar en bruker logge mat og kalorier, følge et daglig kalorimål beregnet fra profilen (Mifflin-St Jeor), søke og logge trening fra et øvelsesbibliotek med video og utstyrsfiltre, og se dagen sin oppsummert i en "I dag"-oversikt. Appen kjører lokalt med ett Docker Compose-kommando, uten krav til betalte tjenester eller API-nøkler — dette var et bevisst arkitekturvalg for at sensor skal kunne kjøre appen uten oppsett.
+
+Alle Must-krav i PRD-en er levert, i tillegg til fem Should-stories (ukestripe, filtre på muskelgruppe/nivå, muskelfigur, deaktiver konto, glemt passord). To ting ble bevisst ikke bygget: strekkodeskanning med kamera (krever HTTPS, appen kjører kun lokalt — "skriv strekkode" dekker behovet) og Epic 7 "kalorier fra bilde" (planlagt som fase 2, krever en betalt KI-tjeneste med API-nøkkel, i strid med kravet om at appen skal virke uten nøkler). Se [README.md](../README.md#endret-fra-planen) for full begrunnelse.
+
+### 2.2 Arbeidsmetodikk
+
+Gruppa brukte BMAD-metodikken (Breakthrough Method for Agile AI-Driven Development) gjennom hele prosjektet, og bygget **én story om gangen med menneskelig kontroll i hvert steg**, i stedet for å la en agent kjøre hele epicer autonomt. Hvorfor dette valget ble gjort — og hva det kostet og ga — er dokumentert i detalj i [`.docs/rapport-metodevalg.md`](rapport-metodevalg.md); kortversjonen:
+
+1. **Spec.** KI skrev en kort spec med frosset intensjon, regler og en tabell med kanttilfeller for hver story (`.docs/implementation-artifacts/spec-*.md`).
+2. **Godkjenning.** Et gruppemedlem leste og godkjente spec-en før koding startet.
+3. **Bygging.** En subagent med eget kontekstvindu implementerte spec-en og skrev tester.
+4. **Review.** Uavhengige KI-kontrollører (1-3, avhengig av brukstilgjengelighet) gjennomgikk endringene; hvert funn ble vurdert som «rett», «utsett» eller «avvist» med begrunnelse i spec-ens Review Triage Log.
+5. **Verifisering.** Backend- og frontend-tester, lint og build ble kjørt; mot slutten også Playwright-tester i ekte nettleser.
+6. **Logg, commit og pull request.** Hver story ble en egen PR som et annet gruppemedlem godkjente/flettet.
+
+**Fordeling av oppgaver (roller):**
+- **Osman Khalid:** styrte byggingen med KI, godkjente spec-ene, laget pull requestene.
+- **Karianne Bjolstad:** UX-design (runde 3 og felles-designet), review og testing av PR-er i nettleseren.
+- **Fernando Svendsrud:** øvelseslisten og treningsvideoene (bl.a. YouTube Shorts-spilleren).
+- **Gustav Reehorst:** strekkodetesting med ekte varer (issue #14), justering av PRD for nettleserbruk, review og godkjenning av pull requests.
+
+**Verktøy for samarbeid:** Git/GitHub med én branch og pull request per story (hver PR testet av en annen enn den som bygde, fra PR #42 til #55 — automatiske tester, manuell testing i nettleseren, API-sjekker og fra #51 Playwright mot en fersk database). `.logs/<bruker>/` brukes som sesjonslogg per gruppemedlem, og `.docs/ki-logg.md` som fortløpende KI-bruksmarksjon over hele prosjektet.
+
+[GRUPPA SKRIVER: hvilket kommunikasjonsverktøy brukte dere utenom Git/GitHub (Discord/Teams/møter), og hvordan fungerte det i praksis — f.eks. responstid, hvem tok beslutninger i møter vs. async?]
+
+### 2.3 Teknologi og verktøy
+
+- **Frontend:** Next.js 16 (React 19, TypeScript), Tailwind CSS 4, TanStack Query, `openapi-fetch` (typegenerert API-klient fra backendens OpenAPI-spec), Vitest + Testing Library (enhetstester), Playwright (ende-til-ende-tester i Chromium)
+- **Backend:** FastAPI (Python 3.14), SQLAlchemy 2 + Alembic (migrasjoner), Pydantic 2, Argon2 (passordhashing), pytest
+- **Database:** PostgreSQL 18 (via Docker)
+- **Eksterne datakilder:** Open Food Facts (matvaredatabase og norske merkevarer), YouTube (øvelsesvideoer, Shorts-spiller)
+- **KI-verktøy:** Claude Code (hoveddrivverk for BMAD-byggingen — spec, build, review, retro), Claude.ai (tidlig research, PRD-arbeid, UX-mockuper via Impeccable-skillen), ChatGPT (brukt i én test til å lese strekkodebilder — se 3.3)
+- **Andre verktøy:** Docker / Docker Compose (kjøremiljø, ingen nøkler kreves), BMAD-metodikken (spec → build → review-flyten), Mailpit (lokal e-postfanger for glemt-passord-flyten), GitHub (PR-basert flyt), VS Code
+
+### 2.4 Utviklingsfaser
+
+Hele KI-bruksloggen med alle prompter og vurderinger finnes i [`.docs/ki-logg.md`](ki-logg.md) (1500+ linjer, oppdatert fortløpende gjennom prosjektet). Under følger et sammendrag av de viktigste stegene i hver fase.
+
+**Fase 1: Planlegging**
+
+- **13.10.2026** (Osman, Claude.ai) — Ba KI tolke faglærers tilbakemelding på product brief v1, finne alle `[ASSUMPTION]`-merkene og foreslå avklaring for hver, lage regneeksempler med fasit for kaloriberegningen (Mifflin-St Jeor) for 4 testprofiler, lage en øvelsesliste med 30 øvelser (utstyr/muskelgruppe/nivå) og finne én instruksjonsvideo per øvelse. **Oppdaget 28.10:** øvelseslisten (`ovelsesliste.xlsx`) ble aldri faktisk committet til repoet — måtte bygges på nytt fra grunnen.
+- **27.10.2026** (Osman, Claude Code) — Ba KI bygge et forskningsdokument fra brief + addendum + tilbakemelding. KI fant via websøk at Open Food Facts har et tak på 15 oppslag/minutt og krever egen User-Agent + ODbL-attribusjon (uskikket for søk-mens-du-skriver), og at nettleserens `BarcodeDetector`-API er upålitelig på iOS Safari — anbefalte et zxing-basert bibliotek i stedet.
+- **28.10.2026** (Karianne, Claude Code) — Ba KI verifisere de 4 Mifflin-St Jeor-regneeksemplene uavhengig (Python, for hånd) — alle fire stemte eksakt. Bygget en ny 30-øvelses liste fra grunnen (etter tapet fra 13.10), denne gangen med hver video individuelt verifisert mot YouTubes oEmbed-API (bekrefter at videoen finnes og at titelen matcher øvelsen), ikke bare funnet via søk.
+- **28.10.2026** (Osman) — Ba KI gjennomgå den nye øvelseslisten for dekningshull. Fant at brukere med bare manualer eller kroppsvekt hadde **null ryggøvelser**, og at setemuskler/hamstrings manglet helt. KI la til 4 øvelser og byttet video på 3 som passet nybegynnere dårlig.
+- **02.11.2026** (Osman, `bmad-prd`) — Full PRD-utkast fra brief + tilbakemelding + all research: 30 FR, 10 NFR, 5 brukerreiser, ordliste, åpne spørsmål/antagelser. Osman overstyrte KI på: målbasert kaloriejustering (−500/0/+300 kcal), måltid+gram-matlogg, lagrede utstyrsprofiler, norsk språk i appen, og aldersgrense 16 år (KI hadde foreslått 18).
+- **03.11.2026** (Gustav, Claude Code) — Nedgraderte FR-8 (kamera-strekkodeskanning) fra Must til **Should** etter at Gustav påpekte at eksamen krever nettleserbasert testing på PC; KI bekreftet at liten-skjerm-responsivitet fortsatt var nødvendig, men at mobil ikke var hovedmålet.
+- **10.11.2026** (Osman, Impeccable-skillen + Claude i Chrome) — Leste en forelesningstranskripsjon (Panopto), genererte 3 UI-konsepter (A/B/C) for "I dag"-skjermen, deretter 3 varianter (A1/A2/A3) av det valgte konseptet. Osman valgte A1 over KIs egen anbefaling (A3).
+- **10.11.2026** (Osman, `bmad-ux`) — `DESIGN.md`/`EXPERIENCE.md`. KI målte kontrastforhold og fant at oransje `#D9542B` bare nådde 4.0:1 på hvitt (under 4.5:1-kravet for tekst) → la til en mørkere `#B9471F` (5.3:1). KI fanget også at sin egen første versjon av Saras eksempelprofil regnet ut 1491 kcal i stedet for riktige 1640 kcal, og rettet det.
+- **10.11.2026** (Osman) — Testet Open Food Facts-dekning mot 15 vanlige norske produkter: 9/15 funnet med norsk visning og kcal, 4 delvis, 2 ikke funnet.
+- **13.11.2026** (Osman, `bmad-architecture`) — 17 arkitekturbeslutninger (AD-1–17). Avhengighetsversjoner ble verifisert direkte mot npm/PyPI/Docker Hub 13.11 (ikke hentet fra KI-modellens hukommelse), fordi websøk ga motstridende svar.
+- **13.11.2026** (Osman, `bmad-create-epics-and-stories`) — 30 FR + 11 NFR + 18 UX-krav → 7 epics, 32 stories med Gitt/Når/Så og sporbarhet ("Covers:").
+- **13.11.2026** (Gustav, Claude Code) — Ekte-produkt strekkodetest: fant 10 norske produktstrekkoder via OFF og slo dem opp via API-et. **Fant en reell OFF-datafeil:** Akasiehonning hadde kcal=95 i stedet for ca. 329 (feil som matcher en kJ/kcal-forveksling). Del 2: fotograferte 10 tilfeldige produkter og ga bildene til **ChatGPT** for å lese strekkoder; Claude Code kryss-sjekket med sjekksiffer-matematikk, nettleser-strekkodeleser og manuell avlesning. **ChatGPT leste 2 av 10 strekkoder feil** og gjettet 3 produktnavn feil. Fant også en ny OFF-datafeil: Carlsberg oppgitt som 0,146 kJ i stedet for ca. 146.
+
+**Fase 2: Utvikling**
+
+Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → verifisering → PR) for hver av de 32 planlagte storiene. Noen representative eksempler på KI-bidrag og menneskelig rettelse:
+
+- **1.3 (opprett konto):** 3 kontrollører fant 24 funn; 4 rettet — bl.a. at en tom `APP_URL` kunne stille CSRF/Origin-sjekken.
+- **1.4 (logg inn/ut):** 3 kontrollører, 18 funn, 3 rettet — bl.a. feil omdirigering etter en utløpt innlogging.
+- **2.3 (intro-dialog):** Esc i Chrome kunne lukke dialogen uten å lagre at den var sett.
+- **3.1 (søk og logg mat):** 30 funn, 8 grupper rettet — bl.a. at sletting av en matvare kunne kaskade-slette loggen, og at "dagen" ikke rullet over ved midnatt korrekt.
+- **3.2 (egen mat):** KI tolket "2.000" som 2 g i stedet for 2000 g — fanget og rettet.
+- **3.4 (nylig brukt):** KI flagget selv en motsigelse mellom spec 3.1 (søk-først-fane) og 3.4 (≤3 trykk) — Osman løste det ved å vise "nylig brukt"-fanen som standard når historikk finnes.
+- **3.5 (porsjoner):** avrundingsfeil funnet av tester: 1,5 × 33,3 g ble 49,9 i stedet for 50,0 — rettet ved å gå over til tidels-basert aritmetikk.
+- **3.7 (norske merkevarer):** Open Food Facts svarte 503 for det meste av en dag; KI la til retries og en gjenopptakbar sidecache.
+- **4.3 (utstyrsforslag):** KI fanget at PRD-addendumets dekningstabell (14 øvelser for manualer+bench) var utdatert mot faktisk data (16) — rettet.
+- **4.4 (øvelsessøk):** KI fanget at egen spec hadde feil fakta — sa at matsøk-debounce var 300 ms, faktisk 200 ms — logget som en Spec Change Log-oppføring i stedet for å bare rette stille.
+- **5.1-5.4 (treningsøkter):** brukstak tvang en reduksjon fra 3 til 1 kontrollør; PR **#44 ble ved et uhell flettet inn i feil branch** (5.2 sin branch i stedet for main) fordi den var stablet — krevde en oppfølgings-PR (#45). Byggingen av 5.4 ble **stoppet midtveis ved 87 % av brukstaket** og fortsatt senere.
+- **6.1+6.2 (I dag):** slått sammen til én story for å spare brukstak; kontrollør fant en UTC-mot-norsk-dato-feil og feil tekst for tidligere dager.
+- **1.7 (glemt passord, 23.11):** Mailpit (lokal SMTP-fanger) ble brukt i stedet for å skrive reset-lenken til backend-loggen som først planlagt. Kontrollør fant: reset-lenken forsvant for nettlesere som blokkerer cookies, TLS-sertifikatsjekk var deaktivert, og uhåndterte sendefeil — alle tre rettet.
+- **4.6 (muskelfigur, prøvestory):** kontrollør fant en mørk-modus-feil der hjelpemuskler lyste sterkere enn hovedmuskelen — farger byttet og kontrollert mot et skjermbilde.
+
+[GRUPPA SKRIVER: er det flere konkrete eksempler fra egen hukommelse dere vil ha med, spesielt fra tidlig i fase 2 (epics 1-2) som ikke er fanget opp her? Se gjerne gjennom `.docs/ki-logg.md` for flere.]
+
+---
+
+## 3. Utfordringer og løsninger
+
+### 3.1 Tekniske utfordringer
+
+**Utfordring 1: Stablet pull request flettet i feil branch**
+- Problem: PR #44 (story 5.3) var bygget på toppen av #43 og ble ved en feil flettet inn i feature-branchen for 5.2 i stedet for `main`.
+- Løsning: En ny PR (#45) la endringene på nytt oppå `main`. Gruppa gikk deretter over til å rebase stablede PR-er mot `main` før fletting (brukt igjen for #47 og #49).
+- KI sin rolle: KI bygget de stablede PR-ene, men fanget ikke selv branch-forvekslingen — det var et menneske (Karianne) som rettet det ved fletting.
+
+**Utfordring 2: Ekstern avhengighet (Open Food Facts) var ustabil og delvis feil**
+- Problem: OFF-API-et svarte 503 for det meste av 16.11 under importen av norske merkevarer (story 3.7), og hadde i tillegg to bekreftede datafeil (Akasiehonning ca. 3,5× feil kcal, Carlsberg 1000× feil kJ).
+- Løsning: KI la til retry-logikk og en gjenopptakbar sidecache slik at importen kunne fortsette der den stoppet; datafeilene ble dokumentert som kjente begrensninger i stedet for å bli stolt på blindt.
+- KI sin rolle: foreslo og implementerte robusthetsfiksen; et menneske (Gustav) oppdaget datafeilene ved manuell kryssjekk mot kJ-verdier og ekte produkter.
+
+**Utfordring 3: Tilbakevendende flettekonflikter i logg-filene**
+- Problem: `issues.md`, `ki-logg.md` og `sprint-status.yaml` fikk konflikt på nesten hver fletting, fordi hver story oppdaterte de samme filene.
+- Løsning: løst manuelt for hånd hver gang — ingen prosessendring ble innført før levering (notert som en lærdom til neste prosjekt).
+- KI sin rolle: KI skrev oppdateringene som forårsaket konfliktene, men konfliktløsningen selv ble gjort av mennesker.
+
+### 3.2 Samarbeidsutfordringer
+
+- Arbeidet var konsentrert: Osman kjørte nesten alle `bmad-build`-sesjoner og laget PR-ene, mens Karianne, Gustav og Fernandos hovedbidrag var review/testing av PR-er og beslutninger om omfang.
+- Review- og fletterutinen fungerte som et sikkerhetsnett: hver PR fra **#42 til #55** ble testet av en annen enn bygger — automatiske tester, manuell testing i nettleseren, API-sjekker (isolasjon, grenser, låsing), og fra #51 Playwright mot en fersk database.
+- Tilbakevendende feil som bare dukket opp i et ekte miljø: en strekkodetest antok et produktnavn som bare fantes i en gammel database (funnet av Karianne i #53); en "sist"-demotest var avhengig av datoen demodataen ble generert på (funnet ved testing av #57). Begge ble bare fanget fordi en *annen* enn byggeren testet.
+- Brukstak endret reviewprosessen midt i prosjektet: antall uavhengige KI-kontrollører gikk fra 3 til 1 fra rundt story 5.1, og 6.4 del 2 (Playwright) ble kontrollert av orkestratoren alene.
+- Designiterasjon ga friksjon: Kariannes "endelige" design (runde 3) og Osmans valgte konsept (A1) ble bygget uavhengig av hverandre og måtte forenes ved gruppeavstemning (12.11) etter synlig uenighet om fargebalanse og skrifttype (runde-3-skissen ble ved en feil rendret i reserveskriften Georgia fordi den tiltenkte skriften, Fraunces, aldri lastet — så forventningen og det flettede resultatet var synlig forskjellige til det ble fanget opp).
+
+[GRUPPA SKRIVER: hvordan opplevde dere fordelingen der Osman gjorde mesteparten av byggingen — var det en bevisst rollefordeling, og hva ville dere evt. gjort annerledes?]
+
+### 3.3 KI-spesifikke utfordringer
+
+- **Et fil KI sa den hadde produsert, ble aldri faktisk lagret/committet** (`ovelsesliste.xlsx`, sesjonen 13.10) — oppdaget 15 dager senere under en egen verifiseringsrunde, og måtte bygges helt på nytt.
+- **KI lot et nytt krav glippe inn uflagget:** det første PRD-utkastet antok en aldersgrense på 18 år; gruppa måtte overstyre til 16. KI flagget andre antagelser korrekt og eksplisitt som `[ASSUMPTION]` (bl.a. en ny grense på maks 5000 g per matloggoppføring) — men aldersgrensen gled inn som om den var avgjort.
+- **Et tredjeparts KI-verktøy (ChatGPT) leste data direkte feil:** av 10 strekkodebilder ble 2 lest feil og 3 produktnavn gjettet feil, mot Claude Codes sjekksiffer- og nettleserverifisering som fanget 10/10 korrekt.
+- **KI regnet feil på sin egen kaloriemål-matematikk én gang:** det første EXPERIENCE.md-utkastet regnet Saras eksempel til 1491 kcal i stedet for riktige 1640 kcal (samme Mifflin-St Jeor-formel som allerede var verifisert andre steder) — fanget av en kontrast-/konsistenssjekk i samme sesjon.
+- **KI flagget motsigelser mellom dokumenter i stedet for å løse dem stille** — gjentatte ganger: UX "skjul raden" mot PRD "vis Første gang" (story 5.3, PRD-en vant); dekningstabell som sa 14 mot faktiske data som viste 16 (story 4.3); 300 ms mot 200 ms debounce i sin egen spec (story 4.4). Dette er trukket fram i retroen som noe KI gjorde *riktig* — flagge, ikke avgjøre stille.
+
+[GRUPPA SKRIVER: hvordan håndterte dere det følelsesmessig/praktisk da dere fant disse feilene — ble dere mer eller mindre tillitsfulle til KI underveis i prosjektet?]
+
+---
+
+## 4. Kritisk vurdering av KI sin påvirkning
+
+### 4.1 Fordeler med KI-assistanse
+
+**Effektivitet og produktivitet:**
+- Hele planleggingsfasen (brief → research → PRD → UX → arkitektur → 32 stories) og byggingen av 6 fulle epics med alle Must-krav ble gjort av en gruppe på fire i løpet av prosjektperioden, med spec → build → review → PR per story som fast rytme (se 2.2 og `rapport-metodevalg.md` for tall: 31 spec-er, 578 backend-tester, 477 frontend-tester, 10 Playwright-tester ved midtveismåling 18.11).
+
+**Læring og forståelse:**
+- Den obligatoriske spec-godkjenningen før hver story tvang gruppa til å forstå hver endring før den ble bygget, i stedet for å bare akseptere KI-generert kode.
+
+**Kvalitet på koden:**
+- Uavhengig numerisk verifisering bygget tillit uten å finne feil: Claude Code regnet selvstendig gjennom alle 4 Mifflin-St Jeor-profilene i Python, og alle stemte eksakt med briefens tall (28.10).
+- Maskinverifiserbare påstander i stedet for antatt-riktige lenker: hver av de 30 (senere 34) øvelsesvideolenkene ble kontrollert mot YouTubes oEmbed-API for eksistens og titelmatch — ikke bare "funnet via søk".
+- Reelle funksjonelle feil ble fanget før fletting, trukket fram spesifikt i retroen: en avsluttet treningsøkt kunne komme tilbake som aktiv (5.4), en deaktivert konto kunne i sjeldne tilfeller beholde en innlogging (1.8), en "prøv igjen"-knapp virket aldri etter en slettet profil (4.3).
+- Avhengighetsversjoner ble slått opp mot npm/PyPI/Docker Hub direkte (13.11) i stedet for å stole på modellens treningshukommelse, etter at websøk ga motstridende svar.
+- Tilgjengelighetsfeil ble fanget systematisk: kontrastforhold ble målt tallmessig for hvert fargepar gjennom 3 designrevisjoner, og fokus-etter-lukk/Esc-håndtering ble en gjenbrukt testhjelper etter gjentatt funn i flere stories.
+
+[GRUPPA SKRIVER: subjektiv vurdering — kjentes det ut som KI faktisk gjorde dere raskere, eller gikk tiden med til å dobbeltsjekke? Lærte dere konsepter dere ikke hadde lært uten KI?]
+
+### 4.2 Begrensninger og ulemper
+
+**Kvalitet og pålitelighet:**
+- Et helt leveranseresultat (øvelseslisten fra 13.10) ble aldri faktisk levert til repoet, og dette ble bare oppdaget 15 dager senere.
+- Flere "selvsikre" førstesvar var feil: Saras kaloriemål-eksempel (1491 mot riktig 1640 kcal); dekningstabellen for øvelser (14 mot faktisk 16); debounce-verdien i sin egen spec (300 ms mot faktisk 200 ms).
+- Et tredjeparts KI-verktøy (ChatGPT) produserte direkte feil data ved lesing av strekkodebilder (2/10 feillest, 3/10 feil produktnavn) — krevde uavhengig kryssverifisering for å fange.
+
+**Avhengighet og forståelse:**
+- Reviewgrundigheten falt under brukstakspress: antall kontrollører gikk fra 3 til 1 fra story 5.1, med færre funn per story som direkte konsekvens (ifølge metoderapporten), selv om gruppa vurderer at alvorlige feil fortsatt ble fanget.
+- Kjent, akseptert teknisk gjeld ble stående: ingen samtidighetstest på den per-bruker-advisory-låsen for utstyrsprofiler (`deferred-work.md`, story 4.2); utløpte passord-reset-rader blir aldri renset (story 1.7).
+
+[GRUPPA SKRIVER: ble noen av dere for avhengige av KI til å forstå egen kode? Var det tilfeller der KI tok beslutninger dere i ettertid skulle ønske et menneske hadde tatt tidligere?]
+
+**Kreativitet og problemløsning:**
+
+[GRUPPA SKRIVER: påvirket KI egen kreativitet — f.eks. i UX-designrunden der Osmans valgte konsept (A1) gikk mot KIs egen anbefaling (A3)? Følte noen at KI "låste" tenkningen mot sine egne forslag?]
+
+### 4.3 Sammenligning: Med og uten KI
+
+[GRUPPA SKRIVER: hva ville vært annerledes uten KI — f.eks. ville 32 stories med full testdekning vært realistisk på samme tid med en gruppe på fire uten KI? Hvilke deler (f.eks. øvelseslisten, kontrastberegninger, OpenAPI-typegenerering) ville vært vanskeligere/lettere uten KI? Se gjerne `.docs/rapport-metodevalg.md`s sammenligning med faglærerens autonome demo-kjøring for en relatert vinkel.]
+
+### 4.4 Samlet vurdering
+
+[GRUPPA SKRIVER: var KI en netto positiv eller negativ faktor totalt sett? Hva var den viktigste lærdommen om å bruke KI i utviklingsprosessen?]
+
+---
+
+## 5. Etiske implikasjoner
+
+### 5.1 Ansvar og eierskap
+
+[GRUPPA SKRIVER: hvem i gruppa er ansvarlig for koden når KI har bidratt — er det byggeren, godkjenneren av spec-en, eller hele gruppa? Prosjektets egen regel var at "alt KI lager er et utkast; ingenting går inn i repoet før minst én i gruppen har kontrollert det" (`ki-logg.md`) — diskuter om dette er nok til å ta eierskap, og hvordan opphavsrett/IP bør tenkes på for KI-generert kode i et studentprosjekt.]
+
+### 5.2 Transparens
+
+Gruppa valgte å være fullstendig transparent om KI-bruk: `.docs/ki-logg.md` dokumenterer fortløpende hva som ble spurt om, hva KI produserte, og hva som ble kontrollert/bestemt av mennesker, og `.logs/<bruker>/` logger hver arbeidssesjon per person.
+
+[GRUPPA SKRIVER: hvorfor valgte dere dette detaljnivået av åpenhet, og hva tror dere konsekvensene hadde vært av å ikke dokumentere KI-bruken så grundig?]
+
+### 5.3 Påvirkning på læring og kompetanse
+
+[GRUPPA SKRIVER: hvilke ferdigheter risikerer gruppa å ikke utvikle når KI skriver store deler av spec/kode/tester? Hvordan balanserte dere effektivitet (brukstak, tidspress) mot egen læring, spesielt når reviewgrundigheten måtte reduseres fra 3 til 1 kontrollør mot slutten?]
+
+### 5.4 Arbeidsmarkedet
+
+[GRUPPA SKRIVER: hvordan tror dere utbredt KI-bruk (slik som her, med spec→build→review-flyt) påvirker fremtidige utviklerroller? Blir review/godkjenning viktigere enn å skrive kode selv?]
+
+### 5.5 Datasikkerhet og personvern
+
+Appen håndterer helse-/kroppsdata (vekt, høyde, kaloribehov) og krever et eksplisitt samtykke før slike data lagres (epic 1.5). Ingen ekte personopplysninger ble delt med eksterne KI-tjenester i prosjektet — testdataene som ble brukt i prompter var fiktive profiler (f.eks. "Sara"), og bildene gitt til ChatGPT for strekkodetesten (13.11) var av vanlige handelsprodukter, ikke personopplysninger.
+
+[GRUPPA SKRIVER: er det likevel risikoer ved å dele kode (som kan inneholde kommentarer, variabelnavn eller interne forretningsregler) med eksterne KI-tjenester? Hvordan bør man tenke på dette i et prosjekt som faktisk skulle lagre ekte brukeres helsedata?]
+
+---
+
+## 6. Teknologiske implikasjoner
+
+### 6.1 Kodekvalitet og vedlikehold
+
+Hver story gikk gjennom en obligatorisk reviewrunde der uavhengige KI-kontrollører vurderte endringene mot spec-ens Review Triage Log. Dette fanget reelle feil (se 3.3, 4.1), men reviewgrundigheten var direkte avhengig av brukstilgjengelighet — fra 3 kontrollører tidlig i prosjektet til 1 fra story 5.1.
+
+[GRUPPA SKRIVER: er KI-generert kode like forståelig som kode gruppa ville skrevet selv? Møtte dere tilfeller der det var vanskeligere å debugge KI-generert kode enn egen kode, nettopp fordi ingen i gruppa hadde skrevet den opprinnelig?]
+
+### 6.2 Standarder og beste praksis
+
+KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosjektet: en tom `APP_URL` kunne stille sikkerhetssjekken for CSRF/Origin (story 1.3) før review fanget det, og TLS-sertifikatsjekk var deaktivert i et tidlig utkast av glemt-passord-flyten (story 1.7, 23.11) før review rettet det.
+
+[GRUPPA SKRIVER: var disse unntakene, eller et mønster? Hvor viktig var den obligatoriske reviewrunden for å fange slike avvik fra beste praksis?]
+
+### 6.3 Fremtidig utvikling
+
+[GRUPPA SKRIVER: hvordan tror dere KI vil påvirke programvareutvikling framover, basert på egen erfaring med spec→build→review-flyten og sammenligningen med faglærerens autonome kjøring (se `.docs/rapport-metodevalg.md`)? Hvilke ferdigheter blir viktigere for utviklere når KI skriver mer av koden selv?]
+
+---
+
+## 7. Konklusjon og læring
+
+### 7.1 Viktigste lærdommer
+
+[GRUPPA SKRIVER: liste de 3-5 viktigste lærdommene. Noen kandidater fra prosjektets egne funn, til inspirasjon: at KI kan påstå å ha levert noe uten at det faktisk ble committet; at KI selv flagger motsigelser mellom dokumenter bedre enn den løser dem; at reviewgrundighet faller merkbart når brukstak tvinger ned antall kontrollører.]
+
+### 7.2 Hva ville dere gjort annerledes?
+
+[GRUPPA SKRIVER: tekniske valg, bruk av KI, samarbeid/organisering. Se gjerne lærdommene i `.docs/implementation-artifacts/prosjekt-retro-2026-11-18.md` som utgangspunkt.]
+
+### 7.3 Anbefalinger
+
+[GRUPPA SKRIVER: råd til andre studenter — f.eks. om verdien av en spec-godkjenning før bygging, om å verifisere ting KI "påstår" den har gjort (filer, videoer, API-data) i stedet for å ta det for gitt, og om å planlegge for at brukstak kan tvinge ned reviewkvaliteten mot slutten av et prosjekt.]
+
+### 7.4 Personlig refleksjon (individuelt)
+
+**Karianne A. Bjolstad:**
+[PERSONLIG REFLEKSJON — skrives av Karianne selv]
+
+**Muhammad O. Khalid (Osman Khalid):**
+[PERSONLIG REFLEKSJON — skrives av Osman selv]
+
+**Gustav Åbyholm Reehorst:**
+[PERSONLIG REFLEKSJON — skrives av Gustav selv]
+
+**Fernando A. Svendsrud:**
+[PERSONLIG REFLEKSJON — skrives av Fernando selv]
+
+---
+
+## 8. Vedlegg (valgfritt)
+
+- Skjermbilder av applikasjonen: se [README.md](../README.md#skjermbilder) (demobrukeren Sara på mobilbredde, generert med `node frontend/scripts/screenshots.mjs`)
+- Lenke til GitHub repository: `https://github.com/IBE160-2026/G62-bjolstad-khalid-reehorst-svendsrud`
+- Full KI-bruksmarksjon: [`.docs/ki-logg.md`](ki-logg.md)
+- Metoderapport (story-for-story vs. autonom kjøring): [`.docs/rapport-metodevalg.md`](rapport-metodevalg.md)
+- Prosjektretrospektiv: [`.docs/implementation-artifacts/prosjekt-retro-2026-11-18.md`](implementation-artifacts/prosjekt-retro-2026-11-18.md)
+- Åpne punkter / kjent teknisk gjeld: [`.docs/implementation-artifacts/deferred-work.md`](implementation-artifacts/deferred-work.md)
+
+---
+
+**Ordantall:** [Ca. antall ord - telles når seksjon 4-7 er fylt ut]
+
+**Forventet lengde:** 3000-5000 ord (avhengig av gruppestørrelse og prosjektets kompleksitet)
