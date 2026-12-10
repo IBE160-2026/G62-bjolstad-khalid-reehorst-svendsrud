@@ -109,7 +109,7 @@ def test_fixture_matches_the_source_list_when_available() -> None:
 
 
 # The YouTube Shorts swapped in by PR #52 (list numbers); shown in a 9:16 player.
-SHORTS = {5, 8, 9, 13, 14, 15, 16, 24, 26, 27, 29}
+SHORTS = set(range(1, 35))  # all 34 exercises use a YouTube Short (issue #6)
 
 
 def test_shorts_are_flagged() -> None:
@@ -230,7 +230,7 @@ def test_seed_updates_video_short_of_existing_exercises(
     with factory() as db:
         flagged = {e.slug for e in db.scalars(select(Exercise)) if e.video_short}
     assert flagged == {row["slug"] for row in EXERCISES if row["video_short"]}
-    assert "deadlift" in flagged and "push-up" not in flagged
+    assert "deadlift" in flagged and "push-up" in flagged  # all 34 are Shorts
 
 
 def test_seed_updates_only_video_id_of_existing_exercises(

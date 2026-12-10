@@ -20,40 +20,40 @@ grunnlag: brief.md (30–50 øvelser, utstyrsbasert), tilbakemelding på product
 
 | # | Øvelse | Utstyr | Muskelgruppe | Nivå | Video |
 |---|---|---|---|---|---|
-| 1 | Kroppsvektknebøy (Bodyweight squat) | Kroppsvekt | Ben | Nybegynner | [How To Do SQUATS FOR BEGINNERS](https://www.youtube.com/watch?v=otzWCWpuW-A) — Athlean-XX for Women |
-| 2 | Armhevinger (Push-up) | Kroppsvekt | Bryst | Nybegynner | [Best Way to do Pushups](https://www.youtube.com/watch?v=YwFmEsa_lIk) — ATHLEAN-X™ |
-| 3 | Planke (Plank) | Kroppsvekt | Kjerne | Nybegynner | [How to do a Plank](https://www.youtube.com/watch?v=mwlp75MS6Rg) — NASM |
-| 4 | Utfall (Lunges) | Kroppsvekt | Ben | Nybegynner | [Stop Doing Lunges Like This!](https://www.youtube.com/watch?v=Pwsn3HR4L90) — ATHLEAN-X™ |
+| 1 | Kroppsvektknebøy (Bodyweight squat) | Kroppsvekt | Ben | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=eFEVKmp3M4g) |
+| 2 | Armhevinger (Push-up) | Kroppsvekt | Bryst | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=4Bc1tPaYkOo) |
+| 3 | Planke (Plank) | Kroppsvekt | Kjerne | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=v25dawSzRTM) |
+| 4 | Utfall (Lunges) | Kroppsvekt | Ben | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=EzPzk9DBBvM) |
 | 5 | Situps (Sit-up) | Kroppsvekt | Kjerne | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=ZKw4t23ERuw) |
-| 6 | Burpees | Kroppsvekt | Hele kroppen | Middels | [How To Do BURPEES](https://www.youtube.com/watch?v=xmTrNUR3BpE) — Athlean-XX for Women |
-| 7 | Manual benkpress (Dumbbell bench press) | Manualer + benk | Bryst | Nybegynner | [How To Do Dumbbell Bench Press Correctly](https://www.youtube.com/watch?v=5Y3VZsLb1Ys) — Jack Hanrahan Fitness |
+| 6 | Burpees | Kroppsvekt | Hele kroppen | Middels | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=gYiE_2BtSTg) |
+| 7 | Manual benkpress (Dumbbell bench press) | Manualer + benk | Bryst | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=WbCEvFA0NJs) |
 | 8 | Manual skulderpress (Dumbbell shoulder press) | Manualer | Skuldre | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=k6tzKisR3NY) |
 | 9 | Manual biceps curl (Dumbbell bicep curl) | Manualer | Armer | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=9MhRrYaLYFc) |
-| 10 | Manual roing, én arm (Single-arm dumbbell row) | Manualer + benk | Rygg | Nybegynner | [Single-Arm Dumbbell Row on a Bench](https://www.youtube.com/watch?v=fURsHPHgssI) — The Healthy Habit |
-| 11 | Manual utfall (Dumbbell lunges) | Manualer | Ben | Middels | [How To Do (Dumbbell) Lunges Correctly](https://www.youtube.com/watch?v=NfASnq6fxzU) — Oneway-Fitness |
-| 12 | Hevinger på benk (Bench dips) | Benk | Armer | Nybegynner | [How to do a Bench Dip](https://www.youtube.com/watch?v=gol0_aPT28c) — trainwell |
+| 10 | Manual roing, én arm (Single-arm dumbbell row) | Manualer + benk | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=yHqqGd0tXcw) |
+| 11 | Manual utfall (Dumbbell lunges) | Manualer | Ben | Middels | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=mJilHWIBWO8) |
+| 12 | Hevinger på benk (Bench dips) | Benk | Armer | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=4ua3MzaU0QU) |
 | 13 | Markløft (Deadlift) | Stang og skiver | Rygg / hele kroppen | Middels | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=ZaTM37cfiDs) |
 | 14 | Knebøy med stang (Barbell back squat) | Stang og skiver | Ben | Middels | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=PPmvh7gBTi0) |
 | 15 | Benkpress (Barbell bench press) | Stang og skiver + benk | Bryst | Middels | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=hWbUlkb5Ms4) |
 | 16 | Stående roing (Bent-over barbell row) | Stang og skiver | Rygg | Middels | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=Nqh7q3zDCoQ) |
-| 17 | Militærpress (Overhead press) | Stang og skiver | Skuldre | Øvet | [Barbell Overhead Press - How To](https://www.youtube.com/watch?v=ZXpdJOLNoWw) — Bobby Maximus |
-| 18 | Kettlebell sving (Kettlebell swing) | Kettlebell | Hele kroppen | Middels | [Improve Your Kettlebell Swing](https://www.youtube.com/watch?v=PAhDt_0PjP4) — StrongFirst |
-| 19 | Kettlebell goblet squat | Kettlebell | Ben | Nybegynner | [Kettlebell Goblet Squat Technique](https://www.youtube.com/watch?v=XzQ_qk0axb4) — Postema Performance |
-| 20 | Kettlebell roing (Kettlebell row) | Kettlebell | Rygg | Nybegynner | [The Kettlebell One Arm Row](https://www.youtube.com/watch?v=c-ulxCyJxS8) — Forest Vance |
-| 21 | Strikk roing (Resistance band row) | Strikk | Rygg | Nybegynner | [HOW TO DO Bent Over Row with Resistance Bands](https://www.youtube.com/watch?v=TE3v7CgXiiI) — Bodylastics |
-| 22 | Strikk skulderpress (Resistance band shoulder press) | Strikk | Skuldre | Nybegynner | [The ONLY WAY to do The Banded Shoulder Press](https://www.youtube.com/watch?v=tQ40C0WD6OY) — Mind Pump TV |
-| 23 | Strikk biceps curl (Resistance band bicep curl) | Strikk | Armer | Nybegynner | [HOW TO DO Standing Biceps Curl with Resistance Bands](https://www.youtube.com/watch?v=PXLF19Oqe3M) — Bodylastics |
+| 17 | Militærpress (Overhead press) | Stang og skiver | Skuldre | Øvet | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=zoN5EH50Dro) |
+| 18 | Kettlebell sving (Kettlebell swing) | Kettlebell | Hele kroppen | Middels | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=SR_4kUbkEaw) |
+| 19 | Kettlebell goblet squat | Kettlebell | Ben | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=7-80HiXX1K8) |
+| 20 | Kettlebell roing (Kettlebell row) | Kettlebell | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=JEC5QU-_t1Q) |
+| 21 | Strikk roing (Resistance band row) | Strikk | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=WyyMiU6Y6YM) |
+| 22 | Strikk skulderpress (Resistance band shoulder press) | Strikk | Skuldre | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=1-VfJqjYquQ) |
+| 23 | Strikk biceps curl (Resistance band bicep curl) | Strikk | Armer | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=20xtfGZ37nw) |
 | 24 | Pull-ups (Pull-up) | Trekkestang | Rygg | Øvet | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=9rckBLbVe8c) |
-| 25 | Hengende beinløft (Hanging leg raise) | Trekkestang | Kjerne | Middels | [Hanging Leg Raise \| HOW-TO](https://www.youtube.com/watch?v=Pr1ieGZ5atk) — ATHLEAN-X™ |
+| 25 | Hengende beinløft (Hanging leg raise) | Trekkestang | Kjerne | Middels | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=m0x7J09VwwE) |
 | 26 | Kabel nedtrekk (Lat pulldown, cable) | Kabelmaskin | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=hnSqbBk15tw) |
 | 27 | Kabel triceps pushdown (Cable tricep pushdown) | Kabelmaskin | Armer | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=7aoSjgVoZxU) |
-| 28 | Kabel roing sittende (Seated cable row) | Kabelmaskin | Rygg | Nybegynner | [Seated Cable Row](https://www.youtube.com/watch?v=UCXxvVItLoM) — Renaissance Periodization |
+| 28 | Kabel roing sittende (Seated cable row) | Kabelmaskin | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=qD1WZ5pSuvk) |
 | 29 | Beinpress (Leg press) | Beinpress/maskiner | Ben | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-11-16 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=nDh_BlnLCGc) |
-| 30 | Beincurl i maskin (Leg curl machine) | Beinpress/maskiner | Ben | Nybegynner | [Beginner's Guide: Seated Leg Curl](https://www.youtube.com/watch?v=t9sTSr-JYSs) — SilverSneakers |
-| 31 | Foroverbøyd manualroing (Bent-over dumbbell row) | Manualer | Rygg | Nybegynner | [How To: Dumbbell Bent-Over Row](https://www.youtube.com/watch?v=6TSP1TRMUzs) — ScottHermanFitness |
-| 32 | Superman | Kroppsvekt | Rygg | Nybegynner | [How to Do a Superman - Low Back Extension Exercise](https://www.youtube.com/watch?v=HAjQVUp9mS4) — Becoming Limitless with Tanessa Shears |
-| 33 | Hoftehev (Glute bridge) | Kroppsvekt | Ben | Nybegynner | [Glute Bridge Exercise - The correct way of doing it](https://www.youtube.com/watch?v=Q_Bpj91Yiis) — PostureFlow |
-| 34 | Rumensk markløft med manualer (Dumbbell Romanian deadlift) | Manualer | Ben | Middels | [Dumbbell Romanian (RDL) Deadlift \| TECHNIQUE for Beginners](https://www.youtube.com/watch?v=hQgFixeXdZo) — J2FIT Strength & Conditioning |
+| 30 | Beincurl i maskin (Leg curl machine) | Beinpress/maskiner | Ben | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=qYuwgGnPBZw) |
+| 31 | Foroverbøyd manualroing (Bent-over dumbbell row) | Manualer | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=ha3CnSZheb4) |
+| 32 | Superman | Kroppsvekt | Rygg | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=nuKDHrBlpFs) |
+| 33 | Hoftehev (Glute bridge) | Kroppsvekt | Ben | Nybegynner | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=LEdVLzF6kR0) |
+| 34 | Rumensk markløft med manualer (Dumbbell Romanian deadlift) | Manualer | Ben | Middels | [YouTube Short – valgt og sett av Fernando 2026-12-10 (ikke oEmbed-sjekket)](https://www.youtube.com/watch?v=hu3jRvTc_po) |
 
 ## Oppsummering
 

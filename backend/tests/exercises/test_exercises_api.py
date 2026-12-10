@@ -78,8 +78,8 @@ def test_detail_of_push_up(
     assert body["secondary_muscle_groups"] == ["Skuldre", "Armer"]
     assert body["level"] == "beginner"
     assert body["type"] == "reps"
-    assert body["video_id"] == "YwFmEsa_lIk"
-    assert body["video_short"] is False
+    assert body["video_id"] == "4Bc1tPaYkOo"
+    assert body["video_short"] is True
     assert len(body["steps"]) == 3
 
 
