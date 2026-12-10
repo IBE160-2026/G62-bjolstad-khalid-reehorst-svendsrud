@@ -112,6 +112,9 @@
 - [x] 2026-11-18 — liten PR: fokus etter «Legg til sett» og etter «Lukk» på velkomstmeldingen, og docstring i overview/router.py (funn fra Karianne) (løst 2026-11-19 — branch fix/focus-and-docstring)
 
 - [x] 2026-11-19 [fokus-og-typefeil](938-2026-11-19-00-30-00-fokus-og-typefeil.md) — pushe og lage PR for fokusfeil, docstring og typefeil (løst 2026-11-19 — PR #59)
-- [ ] 2026-12-10 [refleksjon-osman](936-2026-12-10-17-23-01-refleksjon-osman.md) — pushe docs/refleksjon-osman og lage PR
-- [ ] 2026-12-10 [refleksjon-osman](936-2026-12-10-17-23-01-refleksjon-osman.md) — rette begrunnelsen for 3.8 i refleksjonsrapporten (kamera virker på localhost uten HTTPS)
-- [ ] 2026-12-10 [refleksjon-osman](936-2026-12-10-17-23-01-refleksjon-osman.md) — fylle ut felles «GRUPPA SKRIVER»-felt i kapittel 4–7
+- [x] 2026-12-10 [refleksjon-osman](936-2026-12-10-17-23-01-refleksjon-osman.md) — pushe docs/refleksjon-osman og lage PR (løst 2026-12-10, PR #68 flettet)
+- [x] 2026-12-10 [refleksjon-osman](936-2026-12-10-17-23-01-refleksjon-osman.md) — rette begrunnelsen for 3.8 i refleksjonsrapporten (kamera virker på localhost uten HTTPS) (erstattet: 3.8 er nå bygget, se story-3-8-kamera)
+- [x] 2026-12-10 [refleksjon-osman](936-2026-12-10-17-23-01-refleksjon-osman.md) — fylle ut felles «GRUPPA SKRIVER»-felt i kapittel 4–7 (løst 2026-12-10, forslag i #68)
+- [ ] 2026-12-10 [story-3-8-kamera](935-2026-12-10-21-18-35-story-3-8-kamera.md) — teste kameraskanning med ekte kamera (PC og mobil) før fletting
+- [ ] 2026-12-10 [story-3-8-kamera](935-2026-12-10-21-18-35-story-3-8-kamera.md) — pushe story/3-8-camera-scan og lage PR
+- [ ] 2026-12-10 [story-3-8-kamera](935-2026-12-10-21-18-35-story-3-8-kamera.md) — oppdatere refleksjonsrapporten: 3.8 er nå bygget
