@@ -22,3 +22,4 @@
 - [x] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — lese Osmans forslag til «GRUPPA SKRIVER»-feltene og rette det jeg er uenig i (2.2, 3.2, 4.2) (løst 2026-12-10 — docs/rapport-3-8)
 - [x] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — besvare spørsmålet i 2.4 (flere eksempler) (løst 2026-12-10 — docs/rapport-3-8)
 - [ ] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — fjerne «Forslag fra …»-markeringene i refleksjonsrapporten før innlevering 15.12
+- [ ] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — skrive om eller fjerne notatet øverst i refleksjonsrapporten («Utkast skrevet med KI …») før innlevering 15.12
