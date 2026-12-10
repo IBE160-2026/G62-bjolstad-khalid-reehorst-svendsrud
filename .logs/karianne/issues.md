@@ -19,5 +19,6 @@
 - [x] 2026-11-23 [readme-oppskrifter](994-2026-11-23-20-56-55-readme-oppskrifter.md) — fokus havner på `<body>` på innloggingssiden etter «Lagre nytt passord» (1.7) (løst 2026-11-23 — PR fix/fokus-og-i-dag)
 - [x] 2026-11-23 [readme-oppskrifter](994-2026-11-23-20-56-55-readme-oppskrifter.md) — «i dag» i ukestripen brytes over to linjer på mobilbredde (6.3), synes i README-skjermbildene (løst 2026-11-23 — PR fix/fokus-og-i-dag)
 - [x] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — skrive min personlige refleksjon (7.4) i refleksjonsrapporten, frist 15.12 kl. 12 (løst 2026-12-10 — utvidet i docs/rapport-3-8)
-- [ ] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — lese Osmans forslag til «GRUPPA SKRIVER»-feltene og rette det jeg er uenig i (2.2, 3.2, 4.2)
-- [ ] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — besvare spørsmålet i 2.4 (flere eksempler)
+- [x] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — lese Osmans forslag til «GRUPPA SKRIVER»-feltene og rette det jeg er uenig i (2.2, 3.2, 4.2) (løst 2026-12-10 — docs/rapport-3-8)
+- [x] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — besvare spørsmålet i 2.4 (flere eksempler) (løst 2026-12-10 — docs/rapport-3-8)
+- [ ] 2026-12-10 [rapport-3-8](992-2026-12-10-18-09-27-rapport-3-8.md) — fjerne «Forslag fra …»-markeringene i refleksjonsrapporten før innlevering 15.12
