@@ -118,3 +118,5 @@
 - [x] 2026-12-10 [story-3-8-kamera](935-2026-12-10-21-18-35-story-3-8-kamera.md) — teste kameraskanning med ekte kamera (PC og mobil) før fletting (løst 2026-12-11, testet av Osman i Chrome)
 - [x] 2026-12-10 [story-3-8-kamera](935-2026-12-10-21-18-35-story-3-8-kamera.md) — pushe story/3-8-camera-scan og lage PR (løst 2026-12-11, PR #71)
 - [ ] 2026-12-10 [story-3-8-kamera](935-2026-12-10-21-18-35-story-3-8-kamera.md) — oppdatere refleksjonsrapporten: 3.8 er nå bygget
+- [ ] 2026-12-11 [rapport-klar](934-2026-12-11-18-45-15-rapport-klar.md) — fyll inn Gustavs student-e-post og dato i kapittel 1 i rapporten
+- [ ] 2026-12-11 [rapport-klar](934-2026-12-11-18-45-15-rapport-klar.md) — Karianne og Fernando må bekrefte at forslagene kan stå som gruppas svar
