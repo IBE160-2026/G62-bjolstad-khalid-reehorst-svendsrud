@@ -28,6 +28,27 @@ vi.mock("@/lib/api/client", () => ({
 vi.mock("@/components/week-strip", () => ({ WeekStrip: () => null }));
 const searchMock = vi.hoisted(() => ({ value: "" }));
 const pushMock = vi.hoisted(() => vi.fn());
+// Quagga2 (story 3.8): init answers with `quagga.initError`; tests feed reads to `detected`.
+const quagga = vi.hoisted(() => {
+  const state = {
+    initError: null as unknown,
+    detected: null as null | ((result: unknown) => void),
+    init: vi.fn(),
+    start: vi.fn(),
+    stop: vi.fn(() => Promise.resolve()),
+    onDetected: vi.fn(),
+    offDetected: vi.fn(),
+  };
+  state.init.mockImplementation((_config: unknown, done: (e: unknown) => void) => {
+    done(state.initError);
+    return Promise.resolve();
+  });
+  state.onDetected.mockImplementation((handler: (result: unknown) => void) => {
+    state.detected = handler;
+  });
+  return state;
+});
+vi.mock("@ericblade/quagga2", () => ({ default: quagga }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/mat",
   useRouter: () => ({ push: pushMock, replace: vi.fn() }),
@@ -1202,6 +1223,218 @@ describe("FoodDay", () => {
         within(dialog).getByRole("tab", { name: "Skriv strekkode" }),
       ).toHaveAttribute("aria-selected", "true");
       expect(within(dialog).getByLabelText("Strekkode")).toHaveValue(MILK_CODE);
+    });
+
+    describe("camera (story 3.8)", () => {
+      const realSecure = Object.getOwnPropertyDescriptor(
+        window,
+        "isSecureContext",
+      );
+
+      function enableCamera() {
+        Object.defineProperty(window, "isSecureContext", {
+          configurable: true,
+          value: true,
+        });
+        Object.defineProperty(navigator, "mediaDevices", {
+          configurable: true,
+          value: { getUserMedia: vi.fn() },
+        });
+      }
+
+      beforeEach(() => {
+        quagga.initError = null;
+        quagga.detected = null;
+        quagga.init.mockClear();
+        quagga.start.mockClear();
+        quagga.stop.mockClear();
+        quagga.onDetected.mockClear();
+        quagga.offDetected.mockClear();
+        enableCamera();
+      });
+
+      afterEach(() => {
+        if (realSecure) Object.defineProperty(window, "isSecureContext", realSecure);
+        else delete (window as { isSecureContext?: boolean }).isSecureContext;
+        delete (navigator as { mediaDevices?: unknown }).mediaDevices;
+      });
+
+      async function startScan(dialog: HTMLElement) {
+        fireEvent.click(
+          within(dialog).getByRole("button", { name: "Skann med kamera" }),
+        );
+        await waitFor(() => expect(quagga.start).toHaveBeenCalled());
+      }
+
+      function read(code: string) {
+        act(() => quagga.detected?.({ codeResult: { code } }));
+      }
+
+      it("hides the button without getUserMedia or a secure context", async () => {
+        delete (navigator as { mediaDevices?: unknown }).mediaDevices;
+        const dialog = await openBarcode();
+        expect(
+          within(dialog).queryByRole("button", { name: "Skann med kamera" }),
+        ).not.toBeInTheDocument();
+      });
+
+      it("hides the button outside a secure context", async () => {
+        Object.defineProperty(window, "isSecureContext", {
+          configurable: true,
+          value: false,
+        });
+        const dialog = await openBarcode();
+        expect(
+          within(dialog).queryByRole("button", { name: "Skann med kamera" }),
+        ).not.toBeInTheDocument();
+      });
+
+      it("starts the rear camera with the EAN readers and shows the status", async () => {
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        const [config] = quagga.init.mock.calls[0];
+        // The target is compared by identity; a deep compare walks React's fiber graph.
+        expect(config.inputStream.target).toBe(
+          within(dialog).getByTestId("camera-viewport"),
+        );
+        expect(config.inputStream.type).toBe("LiveStream");
+        expect(config.inputStream.constraints).toEqual({
+          facingMode: "environment",
+        });
+        expect(config.decoder.readers).toEqual(["ean_reader", "ean_8_reader"]);
+        expect(config.frequency).toBe(10);
+        expect(within(dialog).getByRole("button", { name: "Avbryt" })).toHaveFocus();
+        expect(
+          await within(dialog).findByText("Hold strekkoden foran kameraet."),
+        ).toHaveAttribute("aria-live", "polite");
+      });
+
+      it("looks up a code read twice in a row and opens the amount picker", async () => {
+        barcodeAnswer = { data: TINE_MILK, error: undefined };
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        read(MILK_CODE);
+        expect(barcodeCalls()).toHaveLength(0);
+        read(MILK_CODE);
+
+        expect(
+          await within(dialog).findByRole("heading", { name: "TINE Lettmelk" }),
+        ).toBeInTheDocument();
+        expect(quagga.stop).toHaveBeenCalled();
+        expect(quagga.offDetected).toHaveBeenCalled();
+        expect(barcodeCalls()).toHaveLength(1);
+        expect(getMock).toHaveBeenCalledWith("/api/food/barcode/{code}", {
+          params: { path: { code: MILK_CODE } },
+        });
+        fireEvent.click(
+          within(dialog).getByRole("button", { name: "Tilbake til strekkode" }),
+        );
+        expect(within(dialog).getByLabelText("Strekkode")).toHaveValue(MILK_CODE);
+      });
+
+      it("offers Registrer selv for a scanned code that is not found", async () => {
+        barcodeAnswer = apiError(
+          "barcode_not_found",
+          "Vi fant ikke denne varen. Vil du registrere den selv?",
+        );
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        read(NOT_FOUND_CODE);
+        read(NOT_FOUND_CODE);
+
+        expect(await within(dialog).findByRole("status")).toHaveTextContent(
+          "Vi fant ikke denne varen. Vil du registrere den selv?",
+        );
+        expect(within(dialog).getByLabelText("Strekkode")).toHaveValue(
+          NOT_FOUND_CODE,
+        );
+        expect(
+          within(dialog).queryByTestId("camera-viewport"),
+        ).not.toBeInTheDocument();
+        fireEvent.click(
+          within(dialog).getByRole("button", { name: "Registrer selv" }),
+        );
+        expect(within(dialog).getByLabelText("Strekkode (valgfritt)")).toHaveValue(
+          NOT_FOUND_CODE,
+        );
+      });
+
+      it("ignores single, invalid and changing reads and keeps scanning", async () => {
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        read(MILK_CODE);
+        read("7038010000981"); // bad check digit, ignored
+        read("12345");
+        read(NOT_FOUND_CODE); // a different code starts over
+        read(MILK_CODE);
+        await act(() => Promise.resolve());
+
+        expect(barcodeCalls()).toHaveLength(0);
+        expect(quagga.stop).not.toHaveBeenCalled();
+        expect(within(dialog).getByTestId("camera-viewport")).toBeInTheDocument();
+      });
+
+      it.each([
+        [
+          Object.assign(new Error("denied"), { name: "NotAllowedError" }),
+          "Du har ikke gitt tilgang til kameraet. Skriv inn tallene under strekene i stedet.",
+        ],
+        [
+          Object.assign(new Error("busy"), { name: "NotReadableError" }),
+          "Kameraet virker ikke akkurat nå. Skriv inn tallene under strekene i stedet.",
+        ],
+      ])("shows a message and focuses the field when start fails (%s)", async (error, message) => {
+        quagga.initError = error;
+        const dialog = await openBarcode();
+
+        fireEvent.click(
+          within(dialog).getByRole("button", { name: "Skann med kamera" }),
+        );
+
+        expect(await within(dialog).findByRole("alert")).toHaveTextContent(message);
+        expect(
+          within(dialog).queryByTestId("camera-viewport"),
+        ).not.toBeInTheDocument();
+        expect(within(dialog).getByLabelText("Strekkode")).toHaveFocus();
+        expect(quagga.start).not.toHaveBeenCalled();
+      });
+
+      it("Avbryt stops the camera and returns focus to the scan button", async () => {
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        fireEvent.click(within(dialog).getByRole("button", { name: "Avbryt" }));
+
+        expect(quagga.stop).toHaveBeenCalled();
+        expect(
+          within(dialog).queryByTestId("camera-viewport"),
+        ).not.toBeInTheDocument();
+        expect(
+          within(dialog).getByRole("button", { name: "Skann med kamera" }),
+        ).toHaveFocus();
+      });
+
+      it("stops the camera when the tab changes", async () => {
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        fireEvent.click(within(dialog).getByRole("tab", { name: "Søk" }));
+
+        expect(quagga.stop).toHaveBeenCalled();
+      });
+
+      it("stops the camera when the sheet closes", async () => {
+        const dialog = await openBarcode();
+        await startScan(dialog);
+
+        act(() => (dialog as HTMLDialogElement).close());
+
+        await waitFor(() => expect(quagga.stop).toHaveBeenCalled());
+      });
     });
   });
 

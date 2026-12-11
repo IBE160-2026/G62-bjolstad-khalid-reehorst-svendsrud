@@ -111,3 +111,7 @@
   summary: Used and expired `password_resets` rows are never purged.
   evidence: No delete path for the table besides user deletion (cascade); growth is at most 3 rows per account per hour, so a cleanup in the purge job can wait.
   status: open
+
+- source_spec: `.docs/implementation-artifacts/spec-3-8-scan-a-barcode-with-the-camera.md`
+  summary: Pressing Avbryt and then "Skann med kamera" right away can start a new Quagga2 init while the previous stream is still stopping (Quagga2 is a module singleton and stop() is not awaited).
+  evidence: Possible "device busy" (NotReadableError) on the second start, which then shows the generic camera message; the user can retry. Fixing it needs a module-level "stopping" promise. Verify on a real phone before deciding.
