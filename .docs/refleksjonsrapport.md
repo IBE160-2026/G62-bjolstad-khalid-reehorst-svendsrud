@@ -40,7 +40,7 @@ Gruppa brukte BMAD-metodikken (Breakthrough Method for Agile AI-Driven Developme
 **Fordeling av oppgaver (roller):**
 - **Osman Khalid:** styrte byggingen med KI, godkjente spec-ene, laget pull requestene.
 - **Karianne Bjolstad:** UX-design (runde 3 og felles-designet), review og testing av PR-er i nettleseren.
-- **Fernando Svendsrud:** øvelseslisten og treningsvideoene (bl.a. YouTube Shorts-spilleren).
+- **Fernando Svendsrud:** øvelseslisten og treningsvideoene (byttet alle 34 til YouTube Shorts), og idéen til muskelfiguren (4.6).
 - **Gustav Reehorst:** strekkodetesting med ekte varer (issue #14), justering av PRD for nettleserbruk, review og godkjenning av pull requests.
 
 **Verktøy for samarbeid:** Git/GitHub med én branch og pull request per story (hver PR testet av en annen enn den som bygde, fra PR #42 til #55 — automatiske tester, manuell testing i nettleseren, API-sjekker og fra #51 Playwright mot en fersk database). `.logs/<bruker>/` brukes som sesjonslogg per gruppemedlem, og `.docs/ki-logg.md` som fortløpende KI-bruksmarksjon over hele prosjektet.
@@ -294,7 +294,21 @@ Hvis jeg skulle gjort prosjektet på nytt, ville jeg brukt mer tid på å skrive
 Mitt råd til andre studenter er å sette seg med en gang i terminalen og først prøve seg litt frem før man starter med prosjektet slik at man forstår hva det er. Det tar ikke lang tid å sette seg inn i det grunnlegende.
 
 **Fernando A. Svendsrud:**
-[PERSONLIG REFLEKSJON — skrives av Fernando selv]
+Jeg kom sent inn i prosjektet, og det var mye jeg måtte sette meg inn i før jeg turte å gjøre noe som helst. Det som hjalp meg mest, var å bruke KI riktig. Jeg ba den gå gjennom prosjektet og forklare hva gruppa hadde gjort, slik at jeg kunne jobbe videre derfra. Da jeg først skjønte hvordan ting hang sammen, ble det mye enklere å bidra. I starten lagde jeg min egen branch fordi det føltes tryggere, men jeg fant ut at alle egentlig jobbet på main. Senere gikk gruppa over til branches og pull requests.
+
+Mitt hovedbidrag var øvelsene og videoene. Jeg syntes de opprinnelige videoene var for lange for nybegynnere, og foreslo å bytte dem til YouTube Shorts. Gruppa var enig, og til slutt byttet jeg alle 34. Jeg foreslo også muskelfiguren som viser hvilke muskler en øvelse trener, og den ble bygget som story 4.6.
+
+Den første pull requesten min med Shorts fikk «Changes requested». Review-en fant to ting jeg ikke hadde tenkt på: en konflikt i KI-loggen, og at de som allerede hadde appen kjørende ikke ville fått de nye videoene, fordi databasen bare fylles én gang. Jeg rettet begge med Claude Code og fikk en test som sjekker det. Det viste meg hvor viktig det er at noen andre ser over arbeidet, både det man gjør selv og det KI gjør.
+
+Jeg lærte mye av å bruke Claude Code. Jeg lærte å styre den, men fant ganske tidlig ut at den kunne lede meg feil vei eller ikke gjøre det jeg ba om. Ba jeg den endre noe, kunne den endre mer eller mindre enn jeg forventet, så jeg måtte alltid sjekke hva den faktisk hadde gjort. Jeg lærte også å bruke Docker til å kjøre appen på min egen maskin, slik at jeg kunne sjekke at den faktisk fungerte og at testene passerte, i stedet for bare å stole på at KI hadde gjort det riktig. Det var også tydelig hva KI ikke kunne gjøre. Den kunne ikke finne gode videoer for meg på YouTube, og den kunne ikke se videoene. For KI er en video bare en lenke. Derfor måtte jeg velge og se alle videoene selv.
+
+Synet mitt på KI er svært positivt. Når det gjelder koding, kan den gjøre mye av det et menneske kan, bare mye mer effektivt. Samtidig så jeg i prosjektet at den fortsatt trenger et menneske som styrer den, sjekker arbeidet og gjør det den ikke kan, som å se på en video.
+
+Det var greit å jobbe med branches og pull requests. Det var nesten alltid noen i gruppa som var aktive og kunne godkjenne og flette inn, så ting gikk raskt.
+
+Jeg ville nok ikke gjort så mye annerledes med selve gruppeprosjektet. Vi hadde møter og fordelte oppgavene ganske bra.
+
+Mitt råd til andre studenter er at kommunikasjon er viktig, så man ikke gjør ting dobbelt. Kom med innspill når du synes noe ikke er bra nok, og forklar hvordan det kan gjøres bedre.
 
 ---
 
