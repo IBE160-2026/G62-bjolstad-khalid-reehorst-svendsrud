@@ -279,7 +279,19 @@ Jeg må være ærlig og si at jeg ble ganske avhengig av KI. Jeg forstår ikke a
 Mitt råd til andre er å dobbeltsjekke alt KI lager, og ikke ta noe for gitt bare fordi det ser riktig ut.
 
 **Gustav Åbyholm Reehorst:**
-[PERSONLIG REFLEKSJON — skrives av Gustav selv]
+I prosjektet var jeg mer den som testet og kontrollerte enn den som bygget med KI. Jeg endret PRD-en slik at kameraskanning ble «Should» i stedet for «Must», fordi appen skulle testes i nettleser på PC. Jeg gjorde også strekkodetesten med 10 ekte varer jeg fant hjemme på kjøkkenet og testet PR #16 lokalt med alle testene før jeg godkjente den.
+
+Å ha en kontrollrolle i stedet for å bygge var lærerikt fordi man ser også at dette er en stor del av å bygge et prosjekt. KI kan fortsatt gjøre feil, og det er viktig at mennesker kontrollerer arbeidet deres. Det er viktig å ikke stole blindt på KI, og man må ha en idé om hva man holder på med, ellers kan man levere et resultat man ikke forstår eller kan stå innenfor. Min viktigste lærdom fra dette kurset er dermed at KI er et verktøy som kan hjelpe deg i arbeidet ditt.
+
+Det som overrasket meg mest, var strekkodetesten. Jeg tok bilder av 10 tilfeldige varer fra kjøleskapet og ga dem til ChatGPT, som leste 2 av 10 strekkoder feil og gjettet feil på 3 produktnavn. I tillegg fant jeg feil i Open Food Facts: Akasiehonning hadde 95 kcal i stedet for ca. 329, og Carlsberg hadde 0,146 kJ. Det lærte meg at man må også gjøre manuelle tester slik at man ser at appen bygget av KI også fungerer i virkeligheten. Her kunne vi risikert at en database ikke hadde fungert riktig.
+
+Jeg foreslo å nedprioritere kameraskanningen, fordi appen skulle testes i nettleser på PC. Til slutt ble den likevel bygget (3.8, PR #71), da resten av appen var ferdig. I ettertid synes jeg det var lurt å vente med kameraskanningen til at appen var nesten ferdig. Dette er fordi KI kan bygge nesten hva som helst raskt, og dermed kan endringer også gjøres raskt. Når appen nesten er ferdig kan alle faktorer som er relevante være med i testen.
+
+Før kurset tenkte jeg at KI var noe man brukte i nettleseren, og at det var slik det ble brukt. Nå ser jeg at man kan bruke det direkte i terminalen på pc-en og hvor kraftfullt det er, og hvordan det kan endre måten vi jobber på innen kort tid. Jeg har derfor blitt oppmerksom på at kunnskap om dette har stor verdi, fordi jeg mener det blir et stort fortrinn på arbeidsmarkedet. Det jeg også tar med meg er at det er viktig hvordan man skriver prompter til KI. Grunnen til at vi ofte får feil er fordi vi har spurt om feil ting eller ikke gitt nok informasjon. Jeg vil nå fortsette å bruke KI i terminalen i stedet for i nettleseren, men jeg vil alltid sjekke arbeidet og følge med.
+
+Hvis jeg skulle gjort prosjektet på nytt, ville jeg brukt mer tid på å skrive en PRD og full oversikt over hva som skal gjøres. Det er lett å legge til ting for sent i prosessen, noe som kan føre til at mye unødvendig må endres.
+
+Mitt råd til andre studenter er å sette seg med en gang i terminalen og først prøve seg litt frem før man starter med prosjektet slik at man forstår hva det er. Det tar ikke lang tid å sette seg inn i det grunnlegende.
 
 **Fernando A. Svendsrud:**
 [PERSONLIG REFLEKSJON — skrives av Fernando selv]
