@@ -24,7 +24,7 @@
 
 Prompt Force er en treningsapp bygget i IBE160 Programmering med KI ved Høgskolen i Molde (gruppeprosjekt, 15 studiepoeng, høst 2026). Appen lar en bruker logge mat og kalorier, følge et daglig kalorimål beregnet fra profilen (Mifflin-St Jeor), søke og logge trening fra et øvelsesbibliotek med video og utstyrsfiltre, og se dagen sin oppsummert i en "I dag"-oversikt. Appen kjører lokalt med ett Docker Compose-kommando, uten krav til betalte tjenester eller API-nøkler — dette var et bevisst arkitekturvalg for at sensor skal kunne kjøre appen uten oppsett.
 
-Alle Must-krav i PRD-en er levert, i tillegg til fem Should-stories (ukestripe, filtre på muskelgruppe/nivå, muskelfigur, deaktiver konto, glemt passord). To ting ble bevisst ikke bygget: strekkodeskanning med kamera (krever HTTPS, appen kjører kun lokalt — "skriv strekkode" dekker behovet) og Epic 7 "kalorier fra bilde" (planlagt som fase 2, krever en betalt KI-tjeneste med API-nøkkel, i strid med kravet om at appen skal virke uten nøkler). Se [README.md](../README.md#endret-fra-planen) for full begrunnelse.
+Alle Must-krav i PRD-en er levert, i tillegg til fem Should-stories (ukestripe, filtre på muskelgruppe/nivå, muskelfigur, deaktiver konto, glemt passord). To ting ble bevisst ikke bygget: strekkodeskanning med kamera (kamera i nettleseren krever HTTPS når appen åpnes fra en mobil på nettverket, og appen kjører kun lokalt — "skriv strekkode" dekker behovet) og Epic 7 "kalorier fra bilde" (planlagt som fase 2, krever en betalt KI-tjeneste med API-nøkkel, i strid med kravet om at appen skal virke uten nøkler). Se [README.md](../README.md#endret-fra-planen) for full begrunnelse.
 
 ### 2.2 Arbeidsmetodikk
 
@@ -94,8 +94,6 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - **1.7 (glemt passord, 23.11):** Mailpit (lokal SMTP-fanger) ble brukt i stedet for å skrive reset-lenken til backend-loggen som først planlagt. Kontrollør fant: reset-lenken forsvant for nettlesere som blokkerer cookies, TLS-sertifikatsjekk var deaktivert, og uhåndterte sendefeil — alle tre rettet.
 - **4.6 (muskelfigur, prøvestory):** kontrollør fant en mørk-modus-feil der hjelpemuskler lyste sterkere enn hovedmuskelen — farger byttet og kontrollert mot et skjermbilde.
 
-[GRUPPA SKRIVER: er det flere konkrete eksempler fra egen hukommelse dere vil ha med, spesielt fra tidlig i fase 2 (epics 1-2) som ikke er fanget opp her? Se gjerne gjennom `.docs/ki-logg.md` for flere.]
-
 ---
 
 ## 3. Utfordringer og løsninger
@@ -125,7 +123,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Brukstak endret reviewprosessen midt i prosjektet: antall uavhengige KI-kontrollører gikk fra 3 til 1 fra rundt story 5.1, og 6.4 del 2 (Playwright) ble kontrollert av orkestratoren alene.
 - Designiterasjon ga friksjon: Kariannes "endelige" design (runde 3) og Osmans valgte konsept (A1) ble bygget uavhengig av hverandre og måtte forenes ved gruppeavstemning (12.11) etter synlig uenighet om fargebalanse og skrifttype (runde-3-skissen ble ved en feil rendret i reserveskriften Georgia fordi den tiltenkte skriften, Fraunces, aldri lastet — så forventningen og det flettede resultatet var synlig forskjellige til det ble fanget opp).
 
-*(Forslag fra Osman)* At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. I ettertid burde arbeidet vært mer fordelt.
+*(Forslag fra Osman og Karianne)* At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. Likevel fungerte det godt at én person hadde styringen på akkurat det. Osman bygget etter design og UX, Karianne testet de fleste PR-ene rett etterpå, og vi ble veiledet underveis av Claude. Det var mest effektivt og ga mindre rot. De andre i gruppa kom også med forslag underveis. Samtidig fikk ikke alle bygge med KI selv, og arbeidet kunne vært fordelt jevnere.
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -177,7 +175,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 
 ### 4.3 Sammenligning: Med og uten KI
 
-*(Forslag fra Osman)* Uten KI hadde prosjektet tatt mye lengre tid, men vi tror vi hadde lært mer, fordi vi hadde måttet skrive og forstå koden selv.
+*(Forslag fra Osman og Karianne)* Uten KI hadde prosjektet tatt mye lengre tid, men vi tror vi hadde lært mer, fordi vi hadde måttet skrive og forstå koden selv. Samtidig ville resultatet ikke blitt det samme med det kunnskapsnivået noen av oss hadde. KI gjorde det mulig å lage en app vi ikke kunne laget alene.
 
 ### 4.4 Samlet vurdering
 
@@ -225,7 +223,7 @@ Hver story gikk gjennom en obligatorisk reviewrunde der uavhengige KI-kontrollø
 
 KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosjektet: en tom `APP_URL` kunne stille sikkerhetssjekken for CSRF/Origin (story 1.3) før review fanget det, og TLS-sertifikatsjekk var deaktivert i et tidlig utkast av glemt-passord-flyten (story 1.7, 23.11) før review rettet det.
 
-*(Forslag fra Osman)* KI-reviewen var viktig for å fange feil, men gruppa fanget også mye selv ved å teste.
+*(Forslag fra Osman og Karianne)* KI-reviewen var viktig for å fange feil, men gruppa fanget også mye selv ved å teste. Testing i nettleseren fant for eksempel at hjelpemusklene i muskelfiguren var nesten umulige å skille fra hovedmuskelen i mørk modus (#66), og at fokus havnet feil etter at passordet var endret (#64).
 
 ### 6.3 Fremtidig utvikling
 
@@ -244,7 +242,7 @@ KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosj
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-*(Forslag fra Osman)* Vi ville fordelt oppgavene jevnere, så alle i gruppa fikk bygge med KI.
+*(Forslag fra Osman og Karianne)* Vi ville fordelt oppgavene jevnere, så alle i gruppa fikk bygge med KI. Vi ville også latt én person ta seg av designet og heller lagt til endringer, i stedet for å blande to ulike designstiler.
 
 ### 7.3 Anbefalinger
 
@@ -258,6 +256,16 @@ Jeg opplevde generelt å få lite respons fra andre gruppemedlemmer på brainsto
 Jeg ville i starten lage en applikasjon som handlet om å få kattepass i området man bor i, siden flere sliter med å få kattepass i perioder — denne idéen ble nedstemt i gruppen. Deretter forsøkte jeg å komme inn med idéer om logistikk i helsevesenet. Jeg jobber som sykepleier og opplever ofte at jeg selv eller kollegaer ikke får en turnus de er fornøyd med, fordi mange faktorer spiller inn, blant annet at ikke alle har en hel stilling på grunn av deltidsstillinger. Denne idéen kom heller ikke gjennom.
 
 Etter hvert kom Osman på at han var glad i trening og kunne tenke seg å gå i denne retningen. Jeg bruker selv en del ernæringsapper for å måle kalorier, og da ble vi sammen enige om at det skulle være en applikasjon som kombinerer både trening og ernæring for å få best mulig resultat.
+
+I selve prosjektet la jeg mest arbeid i design og UX. Det var utfordrende å få KI til å lage designet slik jeg ville ha det, selv om jeg beskrev det så godt jeg kunne. Det ble mye retting, og jeg brukte mange timer på det. I tillegg ble designet mitt blandet med Osmans. Jeg syntes det ble feil, fordi de var to helt ulike designstiler, og det ga mye korrigering i etterkant.
+
+Jeg testet mange av PR-ene før de ble flettet. Jeg laget min egen bruker og klikket meg gjennom appen for å se om noe manglet eller burde rettes. Strekkoden ble ikke slik jeg hadde sett for meg. De færreste orker å skrive inn en lang kode for hånd, når det er enklest å skanne den.
+
+Vi hadde nesten ikke noe valg om å bruke KI, siden prosjektet gikk ut på det. Jeg stoler på at KI kan lage en app som denne, som henter inn ulike data og bygger det vi skulle ha. Gruppa hadde også en regel om at et annet medlem skulle se over og flette hver PR, og det ga en form for sikkerhet.
+
+Uten KI tror jeg prosjektet hadde tatt mye lengre tid, og med det kunnskapsnivået jeg har, hadde resultatet ikke blitt det samme. Hvis jeg skulle gjort det igjen, ville jeg latt én person ta seg av designet og heller lagt til endringer, i stedet for å blande to design.
+
+Mitt råd til andre er å være mest mulig kreativ, og å lage et prosjekt som kan gi løsninger bedrifter kan bruke i framtiden. Det er veldig lærerikt å tenke på den måten.
 
 **Muhammad O. Khalid (Osman Khalid):**
 Jeg var den i gruppa som kjørte mesteparten av byggingen med Claude Code og godkjente specene. Det var mye ansvar, men det var også kjekt å se appen vokse story for story.
