@@ -1,6 +1,6 @@
 # Refleksjonsrapport - Programmering med KI
 
-*Utkast skrevet med KI (Claude Code) på grunnlag av prosjektets egne filer (README, `.docs/rapport-metodevalg.md`, `.docs/ki-logg.md`, `.docs/implementation-artifacts/`, `.logs/`, git-historikken). Faktaseksjonene (1-3 og deler av 4) er fylt ut fra disse kildene. De personlige/vurderende seksjonene (markert med `[GRUPPA/NAVN SKRIVER]`) er med vilje latt stå åpne — det er gruppas egne refleksjoner, ikke noe KI skal gjette på. Tall om commits/PR-er er hentet 2026-12-10 og bør oppdateres nærmere innlevering.*
+*Rapporten er skrevet med hjelp av KI (Claude Code). Faktadelene bygger på prosjektets egne filer (README, `.docs/`, `.logs/` og git-historikken), og vurderingene bygger på gruppas egne svar.*
 
 ---
 
@@ -45,7 +45,7 @@ Gruppa brukte BMAD-metodikken (Breakthrough Method for Agile AI-Driven Developme
 
 **Verktøy for samarbeid:** Git/GitHub med én branch og pull request per story (hver PR testet av en annen enn den som bygde, fra PR #42 til #55 — automatiske tester, manuell testing i nettleseren, API-sjekker og fra #51 Playwright mot en fersk database). `.logs/<bruker>/` brukes som sesjonslogg per gruppemedlem, og `.docs/ki-logg.md` som fortløpende KI-bruksmarksjon over hele prosjektet.
 
-*(Forslag fra Osman)* Vi brukte Discord til å snakke sammen. Det fungerte greit, men noen ganger tok det tid før folk svarte.
+Vi brukte Discord til å snakke sammen. Det fungerte greit, men noen ganger tok det tid før folk svarte.
 
 ### 2.3 Teknologi og verktøy
 
@@ -123,7 +123,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Brukstak endret reviewprosessen midt i prosjektet: antall uavhengige KI-kontrollører gikk fra 3 til 1 fra rundt story 5.1, og 6.4 del 2 (Playwright) ble kontrollert av orkestratoren alene.
 - Designiterasjon ga friksjon: Kariannes "endelige" design (runde 3) og Osmans valgte konsept (A1) ble bygget uavhengig av hverandre og måtte forenes ved gruppeavstemning (12.11) etter synlig uenighet om fargebalanse og skrifttype (runde-3-skissen ble ved en feil rendret i reserveskriften Georgia fordi den tiltenkte skriften, Fraunces, aldri lastet — så forventningen og det flettede resultatet var synlig forskjellige til det ble fanget opp).
 
-*(Forslag fra Osman og Karianne)* At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. Likevel fungerte det godt at én person hadde styringen på akkurat det. Osman bygget etter design og UX, Karianne testet de fleste PR-ene rett etterpå, og vi ble veiledet underveis av Claude. Det var mest effektivt og ga mindre rot. De andre i gruppa kom også med forslag underveis. Samtidig fikk ikke alle bygge med KI selv, og arbeidet kunne vært fordelt jevnere.
+At Osman gjorde mesteparten av byggingen, var ikke et bevisst valg, det ble bare sånn. Likevel fungerte det godt at én person hadde styringen på akkurat det. Osman bygget etter design og UX, Karianne testet de fleste PR-ene rett etterpå, og vi ble veiledet underveis av Claude. Det var mest effektivt og ga mindre rot. De andre i gruppa kom også med forslag underveis. Samtidig fikk ikke alle bygge med KI selv, og arbeidet kunne vært fordelt jevnere.
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -133,7 +133,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - **KI regnet feil på sin egen kaloriemål-matematikk én gang:** det første EXPERIENCE.md-utkastet regnet Saras eksempel til 1491 kcal i stedet for riktige 1640 kcal (samme Mifflin-St Jeor-formel som allerede var verifisert andre steder) — fanget av en kontrast-/konsistenssjekk i samme sesjon.
 - **KI flagget motsigelser mellom dokumenter i stedet for å løse dem stille** — gjentatte ganger: UX "skjul raden" mot PRD "vis Første gang" (story 5.3, PRD-en vant); dekningstabell som sa 14 mot faktiske data som viste 16 (story 4.3); 300 ms mot 200 ms debounce i sin egen spec (story 4.4). Dette er trukket fram i retroen som noe KI gjorde *riktig* — flagge, ikke avgjøre stille.
 
-*(Forslag fra Osman)* Vi ble mer tillitsfulle til KI underveis, selv om vi fant feil. Grunnen er at KI selv sa fra når noe var uklart eller dokumentene var uenige, i stedet for å bestemme selv.
+Vi ble mer tillitsfulle til KI underveis, selv om vi fant feil. Grunnen er at KI selv sa fra når noe var uklart eller dokumentene var uenige, i stedet for å bestemme selv.
 
 ---
 
@@ -154,7 +154,7 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Avhengighetsversjoner ble slått opp mot npm/PyPI/Docker Hub direkte (13.11) i stedet for å stole på modellens treningshukommelse, etter at websøk ga motstridende svar.
 - Tilgjengelighetsfeil ble fanget systematisk: kontrastforhold ble målt tallmessig for hvert fargepar gjennom 3 designrevisjoner, og fokus-etter-lukk/Esc-håndtering ble en gjenbrukt testhjelper etter gjentatt funn i flere stories.
 
-*(Forslag fra Osman)* KI gjorde oss faktisk raskere. Vi brukte noe tid på å dobbeltsjekke, men vi sparte mye mer enn vi brukte.
+KI gjorde oss faktisk raskere. Vi brukte noe tid på å dobbeltsjekke, men vi sparte mye mer enn vi brukte.
 
 ### 4.2 Begrensninger og ulemper
 
@@ -167,19 +167,19 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 - Reviewgrundigheten falt under brukstakspress: antall kontrollører gikk fra 3 til 1 fra story 5.1, med færre funn per story som direkte konsekvens (ifølge metoderapporten), selv om gruppa vurderer at alvorlige feil fortsatt ble fanget.
 - Kjent, akseptert teknisk gjeld ble stående: ingen samtidighetstest på den per-bruker-advisory-låsen for utstyrsprofiler (`deferred-work.md`, story 4.2); utløpte passord-reset-rader blir aldri renset (story 1.7).
 
-*(Forslag fra Osman)* Ja. Vi ble ganske avhengige av KI, og ikke alle i gruppa forstår all koden i appen, fordi det var KI som skrev den og vi mest godkjente og kontrollerte.
+Vi ble ganske avhengige av KI, og ikke alle i gruppa forstår all koden i appen, fordi det var KI som skrev den og vi mest godkjente og kontrollerte.
 
 **Kreativitet og problemløsning:**
 
-*(Forslag fra Osman)* Vi klarte å tenke fritt. Et eksempel er at vi valgte designkonsept A1, selv om KI anbefalte A3.
+Vi klarte å tenke fritt. Et eksempel er at vi valgte designkonsept A1, selv om KI anbefalte A3.
 
 ### 4.3 Sammenligning: Med og uten KI
 
-*(Forslag fra Osman og Karianne)* Uten KI hadde prosjektet tatt mye lengre tid, men vi tror vi hadde lært mer, fordi vi hadde måttet skrive og forstå koden selv. Samtidig ville resultatet ikke blitt det samme med det kunnskapsnivået noen av oss hadde. KI gjorde det mulig å lage en app vi ikke kunne laget alene.
+Uten KI hadde prosjektet tatt mye lengre tid, men vi tror vi hadde lært mer, fordi vi hadde måttet skrive og forstå koden selv. Samtidig ville resultatet ikke blitt det samme med det kunnskapsnivået noen av oss hadde. KI gjorde det mulig å lage en app vi ikke kunne laget alene.
 
 ### 4.4 Samlet vurdering
 
-*(Forslag fra Osman)* KI var totalt sett positivt for prosjektet. Den viktigste lærdommen er at man må dobbeltsjekke alt KI lager.
+KI var totalt sett positivt for prosjektet. Den viktigste lærdommen er at man må dobbeltsjekke alt KI lager.
 
 ---
 
@@ -187,27 +187,27 @@ Byggingen fulgte løpet i 2.2 (spec → godkjenning → bygging → review → v
 
 ### 5.1 Ansvar og eierskap
 
-*(Forslag fra Osman)* Hele gruppa har ansvaret for koden, selv om KI skrev den. Det er vi som har godkjent og levert den.
+Hele gruppa har ansvaret for koden, selv om KI skrev den. Det er vi som har godkjent og levert den.
 
 ### 5.2 Transparens
 
 Gruppa valgte å være fullstendig transparent om KI-bruk: `.docs/ki-logg.md` dokumenterer fortløpende hva som ble spurt om, hva KI produserte, og hva som ble kontrollert/bestemt av mennesker, og `.logs/<bruker>/` logger hver arbeidssesjon per person.
 
-*(Forslag fra Osman)* Vi dokumenterte KI-bruken grundig først og fremst for oss selv, så vi kunne huske hva som var gjort og hvorfor.
+Vi dokumenterte KI-bruken grundig først og fremst for oss selv, så vi kunne huske hva som var gjort og hvorfor.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-*(Forslag fra Osman)* Vi fikk ikke øvd nok på å feilsøke, skrive tester og forstå hvordan appen er bygget opp, fordi KI gjorde mye av det.
+Vi fikk ikke øvd nok på å feilsøke, skrive tester og forstå hvordan appen er bygget opp, fordi KI gjorde mye av det.
 
 ### 5.4 Arbeidsmarkedet
 
-*(Forslag fra Osman)* Vi tror utviklere kommer til å skrive mindre kode selv, og heller styre og kontrollere KI.
+Vi tror utviklere kommer til å skrive mindre kode selv, og heller styre og kontrollere KI.
 
 ### 5.5 Datasikkerhet og personvern
 
 Appen håndterer helse-/kroppsdata (vekt, høyde, kaloribehov) og krever et eksplisitt samtykke før slike data lagres (epic 1.5). Ingen ekte personopplysninger ble delt med eksterne KI-tjenester i prosjektet — testdataene som ble brukt i prompter var fiktive profiler (f.eks. "Sara"), og bildene gitt til ChatGPT for strekkodetesten (13.11) var av vanlige handelsprodukter, ikke personopplysninger.
 
-*(Forslag fra Osman)* Det er greit å dele koden med en KI-tjeneste, men ikke ekte brukerdata, særlig ikke helsedata.
+Det er greit å dele koden med en KI-tjeneste, men ikke ekte brukerdata, særlig ikke helsedata.
 
 ---
 
@@ -217,17 +217,17 @@ Appen håndterer helse-/kroppsdata (vekt, høyde, kaloribehov) og krever et eksp
 
 Hver story gikk gjennom en obligatorisk reviewrunde der uavhengige KI-kontrollører vurderte endringene mot spec-ens Review Triage Log. Dette fanget reelle feil (se 3.3, 4.1), men reviewgrundigheten var direkte avhengig av brukstilgjengelighet — fra 3 kontrollører tidlig i prosjektet til 1 fra story 5.1.
 
-*(Forslag fra Osman)* Det var vanskeligere å finne og rette feil, fordi vi ikke kjente koden like godt som om vi hadde skrevet den selv.
+Det var vanskeligere å finne og rette feil, fordi vi ikke kjente koden like godt som om vi hadde skrevet den selv.
 
 ### 6.2 Standarder og beste praksis
 
 KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosjektet: en tom `APP_URL` kunne stille sikkerhetssjekken for CSRF/Origin (story 1.3) før review fanget det, og TLS-sertifikatsjekk var deaktivert i et tidlig utkast av glemt-passord-flyten (story 1.7, 23.11) før review rettet det.
 
-*(Forslag fra Osman og Karianne)* KI-reviewen var viktig for å fange feil, men gruppa fanget også mye selv ved å teste. Testing i nettleseren fant for eksempel at hjelpemusklene i muskelfiguren var nesten umulige å skille fra hovedmuskelen i mørk modus (#66), og at fokus havnet feil etter at passordet var endret (#64).
+KI-reviewen var viktig for å fange feil, men gruppa fanget også mye selv ved å teste. Testing i nettleseren fant for eksempel at hjelpemusklene i muskelfiguren var nesten umulige å skille fra hovedmuskelen i mørk modus (#66), og at fokus havnet feil etter at passordet var endret (#64).
 
 ### 6.3 Fremtidig utvikling
 
-*(Forslag fra Osman)* Den viktigste ferdigheten blir å være presis i kravene og instruksjonene man gir KI.
+Den viktigste ferdigheten blir å være presis i kravene og instruksjonene man gir KI.
 
 ---
 
@@ -235,18 +235,17 @@ KI fulgte ikke alltid beste praksis uten videre kontroll — eksempler fra prosj
 
 ### 7.1 Viktigste lærdommer
 
-*(Forslag fra Osman)* 
 - Dobbeltsjekk alt KI lager.
 - Vær presis i det du ber KI om.
 - KI kan påstå at den har gjort noe den ikke har gjort.
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-*(Forslag fra Osman og Karianne)* Vi ville fordelt oppgavene jevnere, så alle i gruppa fikk bygge med KI. Vi ville også latt én person ta seg av designet og heller lagt til endringer, i stedet for å blande to ulike designstiler.
+Vi ville fordelt oppgavene jevnere, så alle i gruppa fikk bygge med KI. Vi ville også latt én person ta seg av designet og heller lagt til endringer, i stedet for å blande to ulike designstiler.
 
 ### 7.3 Anbefalinger
 
-*(Forslag fra Osman)* Godkjenn én ting om gangen i stedet for å la KI kjøre alt selv, og dobbeltsjekk alt.
+Godkjenn én ting om gangen i stedet for å la KI kjøre alt selv, og dobbeltsjekk alt.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
@@ -323,6 +322,4 @@ Mitt råd til andre studenter er at kommunikasjon er viktig, så man ikke gjør 
 
 ---
 
-**Ordantall:** [Ca. antall ord - telles når seksjon 4-7 er fylt ut]
-
-**Forventet lengde:** 3000-5000 ord (avhengig av gruppestørrelse og prosjektets kompleksitet)
+**Ordantall:** ca. 5200
