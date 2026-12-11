@@ -25,40 +25,40 @@ Videolenkene er sjekket maskinelt (de finnes og har riktig tittel), men ingen ha
 
 | # | Øvelse | Video | Sett av | Vurdering | Kommentar |
 |---|---|---|---|---|---|
-| 1 | Kroppsvektknebøy | [video](https://www.youtube.com/watch?v=otzWCWpuW-A) | | | |
-| 2 | Armhevinger | [video](https://www.youtube.com/watch?v=YwFmEsa_lIk) | | | |
-| 3 | Planke | [video](https://www.youtube.com/watch?v=mwlp75MS6Rg) | | | |
-| 4 | Utfall | [video](https://www.youtube.com/watch?v=Pwsn3HR4L90) | | | |
+| 1 | Kroppsvektknebøy | [video](https://www.youtube.com/shorts/eFEVKmp3M4g) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 2 | Armhevinger | [video](https://www.youtube.com/shorts/4Bc1tPaYkOo) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 3 | Planke | [video](https://www.youtube.com/shorts/v25dawSzRTM) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 4 | Utfall | [video](https://www.youtube.com/shorts/EzPzk9DBBvM) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 | 5 | Situps | [video](https://www.youtube.com/shorts/ZKw4t23ERuw) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
-| 6 | Burpees | [video](https://www.youtube.com/watch?v=xmTrNUR3BpE) | | | |
-| 7 | Manual benkpress | [video](https://www.youtube.com/watch?v=5Y3VZsLb1Ys) | | | |
+| 6 | Burpees | [video](https://www.youtube.com/shorts/gYiE_2BtSTg) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 7 | Manual benkpress | [video](https://www.youtube.com/shorts/WbCEvFA0NJs) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 | 8 | Manual skulderpress | [video](https://www.youtube.com/shorts/k6tzKisR3NY) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
 | 9 | Manual biceps curl | [video](https://www.youtube.com/shorts/9MhRrYaLYFc) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
-| 10 | Manual roing, én arm | [video](https://www.youtube.com/watch?v=fURsHPHgssI) | | | |
-| 11 | Manual utfall | [video](https://www.youtube.com/watch?v=NfASnq6fxzU) | | | |
-| 12 | Hevinger på benk | [video](https://www.youtube.com/watch?v=gol0_aPT28c) | | | |
+| 10 | Manual roing, én arm | [video](https://www.youtube.com/shorts/yHqqGd0tXcw) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 11 | Manual utfall | [video](https://www.youtube.com/shorts/mJilHWIBWO8) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 12 | Hevinger på benk | [video](https://www.youtube.com/shorts/4ua3MzaU0QU) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 | 13 | Markløft | [video](https://www.youtube.com/shorts/ZaTM37cfiDs) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
 | 14 | Knebøy med stang | [video](https://www.youtube.com/shorts/PPmvh7gBTi0) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
 | 15 | Benkpress | [video](https://www.youtube.com/shorts/hWbUlkb5Ms4) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
 | 16 | Stående roing | [video](https://www.youtube.com/shorts/Nqh7q3zDCoQ) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
-| 17 | Militærpress | [video](https://www.youtube.com/watch?v=ZXpdJOLNoWw) | | | |
-| 18 | Kettlebell sving | [video](https://www.youtube.com/watch?v=PAhDt_0PjP4) | | | |
-| 19 | Kettlebell goblet squat | [video](https://www.youtube.com/watch?v=XzQ_qk0axb4) | | | |
-| 20 | Kettlebell roing | [video](https://www.youtube.com/watch?v=c-ulxCyJxS8) | | | |
-| 21 | Strikk roing | [video](https://www.youtube.com/watch?v=TE3v7CgXiiI) | | | |
-| 22 | Strikk skulderpress | [video](https://www.youtube.com/watch?v=tQ40C0WD6OY) | | | |
-| 23 | Strikk biceps curl | [video](https://www.youtube.com/watch?v=PXLF19Oqe3M) | | | |
+| 17 | Militærpress | [video](https://www.youtube.com/shorts/zoN5EH50Dro) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 18 | Kettlebell sving | [video](https://www.youtube.com/shorts/SR_4kUbkEaw) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 19 | Kettlebell goblet squat | [video](https://www.youtube.com/shorts/7-80HiXX1K8) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 20 | Kettlebell roing | [video](https://www.youtube.com/shorts/JEC5QU-_t1Q) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 21 | Strikk roing | [video](https://www.youtube.com/shorts/WyyMiU6Y6YM) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 22 | Strikk skulderpress | [video](https://www.youtube.com/shorts/1-VfJqjYquQ) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 23 | Strikk biceps curl | [video](https://www.youtube.com/shorts/20xtfGZ37nw) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 | 24 | Pull-ups | [video](https://www.youtube.com/shorts/9rckBLbVe8c) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
-| 25 | Hengende beinløft | [video](https://www.youtube.com/watch?v=Pr1ieGZ5atk) | | | |
+| 25 | Hengende beinløft | [video](https://www.youtube.com/shorts/m0x7J09VwwE) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 | 26 | Kabel nedtrekk | [video](https://www.youtube.com/shorts/hnSqbBk15tw) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
 | 27 | Kabel triceps pushdown | [video](https://www.youtube.com/shorts/7aoSjgVoZxU) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
-| 28 | Kabel roing sittende | [video](https://www.youtube.com/watch?v=UCXxvVItLoM) | | | |
+| 28 | Kabel roing sittende | [video](https://www.youtube.com/shorts/qD1WZ5pSuvk) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 | 29 | Beinpress | [video](https://www.youtube.com/shorts/nDh_BlnLCGc) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Steg og muskler i exercises.json sjekket mot ny video. |
-| 30 | Beincurl i maskin | [video](https://www.youtube.com/watch?v=t9sTSr-JYSs) | | | |
-| 31 | Foroverbøyd manualroing | [video](https://www.youtube.com/watch?v=6TSP1TRMUzs) | | | |
-| 32 | Superman | [video](https://www.youtube.com/watch?v=HAjQVUp9mS4) | | | |
-| 33 | Hoftehev | [video](https://www.youtube.com/watch?v=Q_Bpj91Yiis) | | | |
-| 34 | Rumensk markløft med manualer | [video](https://www.youtube.com/watch?v=hQgFixeXdZo) | | | |
+| 30 | Beincurl i maskin | [video](https://www.youtube.com/shorts/qYuwgGnPBZw) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 31 | Foroverbøyd manualroing | [video](https://www.youtube.com/shorts/ha3CnSZheb4) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 32 | Superman | [video](https://www.youtube.com/shorts/nuKDHrBlpFs) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 33 | Hoftehev | [video](https://www.youtube.com/shorts/LEdVLzF6kR0) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
+| 34 | Rumensk markløft med manualer | [video](https://www.youtube.com/shorts/hu3jRvTc_po) | Fernando | ❌ byttet til Short | Gammel video for lang for nybegynnere. Ny Short viser riktig øvelse og utstyr. |
 
 ## B. Forslag: fem nye øvelser (issue #8)
 

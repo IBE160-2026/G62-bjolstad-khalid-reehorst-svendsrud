@@ -1519,6 +1519,27 @@ Det viktigste funnet: Dekningsanalysen er regnet ut fra øvelseslista og viser a
 ### Status
 - [x] Ferdig, venter på PR.
 
+## 2026-12-10 – De siste 23 øvelsesvideoene byttet til YouTube Shorts (issue #6)
+
+**Verktøy:** Claude Code
+**Hvem:** Fernando Svendsrud
+**Bakgrunn:** Fortsettelse av PR #52. Nå har alle 34 øvelser en kort YouTube Short.
+
+### Hva vi ba KI om
+- Bytte video-ID og sette `video_short` til `true` for de 23 siste øvelsene, og oppdatere øvelseslista og gjennomgangsskjemaet.
+
+### Hva KI produserte
+- Nye ID-er i `exercises.json`, `video_ids.json`, `ovelsesliste.md` og gjennomgangsskjemaet, uten å endre steg eller muskler.
+- Tre tester som hadde de gamle verdiene skrevet inn, ble oppdatert.
+
+### Hva vi selv vurderte og kontrollerte
+- Fernando valgte og så alle videoene selv. De er ikke sjekket med oEmbed.
+- KI sjekket at nummer og navn på alle 23 stemte med `exercises.json` før byttet.
+- Alle 613 backend-tester passerer i Docker.
+
+### Status
+- [x] Alle 34 øvelser har Shorts.
+
 ## Mal for nye oppføringer
 
 ```markdown
