@@ -14,7 +14,7 @@
 - Gustav Åbyholm Reehorst - gustav.a.reehorst@himolde.no
 - Fernando A. Svendsrud - fernando.a.svendsrud@himolde.no
 
-**Dato:** [DD.MM.ÅÅÅÅ - fylles inn ved innlevering]
+**Dato:** 12.12.2026
 
 ---
 
