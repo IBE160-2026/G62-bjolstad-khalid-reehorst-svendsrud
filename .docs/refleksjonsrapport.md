@@ -11,7 +11,7 @@
 **Gruppemedlemmer:**
 - Karianne A. Bjolstad - karianne.a.bjolstad@himolde.no
 - Muhammad O. Khalid (Osman Khalid) - Muhammad.o.khalid@himolde.no
-- Gustav Åbyholm Reehorst - [student-e-post/ID, fylles inn]
+- Gustav Åbyholm Reehorst - gustav.a.reehorst@himolde.no
 - Fernando A. Svendsrud - fernando.a.svendsrud@himolde.no
 
 **Dato:** [DD.MM.ÅÅÅÅ - fylles inn ved innlevering]
